@@ -430,3 +430,13 @@ html[dir="rtl"] .hero-caption{right:auto;left:4%}
   .hero-slides::after{background:linear-gradient(180deg,rgba(18,38,63,.85),rgba(18,38,63,.65))}
   .hero-caption{bottom:20px;right:50%;transform:translateX(50%)}
 }
+
+/* ---------- Animation du fond (zoom lent + léger déplacement) ---------- */
+.hero-slide img{transform-origin:center center;will-change:transform}
+.hero-slide.on img{animation:kenburns 9s ease-out forwards}
+.hero-slide:nth-child(2).on img{animation-name:kenburns-left}
+.hero-slide:nth-child(3).on img{animation-name:kenburns-up}
+@keyframes kenburns{from{transform:scale(1.15) translate(2%,1%)}to{transform:scale(1.02) translate(0,0)}}
+@keyframes kenburns-left{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-2.5%,0)}}
+@keyframes kenburns-up{from{transform:scale(1.14) translate(0,2%)}to{transform:scale(1.03) translate(0,-1%)}}
+@media (prefers-reduced-motion:reduce){.hero-slide.on img{animation:none}}
