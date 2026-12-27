@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Darek — Propositions de header</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--navy:#12263f;--navy2:#1d3a5c;--ink:#1b2430;--muted:#6b7684;--accent:#e4572e;--accentd:#c8441e;--soft:#fdeee8;--green:#1f8a70;--violet:#7a4fd0;--sand:#f6f3ee;--line:#e6e1d8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#ebe7e0;color:var(--ink);padding:40px 0 80px}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1240px,94%);margin:0 auto}
+h1{font-size:28px;color:var(--navy);letter-spacing:-.5px}
+.intro{color:var(--muted);margin:6px 0 34px}
+.prop{margin-bottom:46px}
+.prop-head{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.prop-head .tag{background:var(--navy);color:#fff;font-weight:800;border-radius:8px;padding:4px 10px;font-size:13px}
+.prop-head h2{font-size:19px;color:var(--navy)}
+.prop-head p{color:var(--muted);font-size:14px}
+.frame{border-radius:16px;overflow:hidden;box-shadow:0 14px 40px rgba(18,38,63,.14);background:#fff;position:relative}
+.pros{display:flex;gap:18px;margin-top:10px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.pros b{color:var(--green)}
+.c{width:min(1160px,92%);margin:0 auto}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;color:var(--navy);letter-spacing:-.5px;flex:none}
+.mark{width:36px;height:36px;border-radius:10px;background:var(--accent);display:grid;place-items:center}
+.logo small{display:block;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:-3px}
+.btn-pub{display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:#fff;font-weight:700;border-radius:999px;padding:11px 18px;font-size:14px;box-shadow:0 6px 16px rgba(228,87,46,.32);white-space:nowrap}
+.icon-btn{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:8px 10px;border-radius:10px;white-space:nowrap}
+.lang{border:1px solid var(--line);background:var(--sand);border-radius:10px;padding:7px 10px;font-weight:700;font-size:13px;display:inline-flex;gap:5px;align-items:center}
+.hero-mini{height:150px;background:linear-gradient(105deg,rgba(18,38,63,.9),rgba(18,38,63,.55)),linear-gradient(135deg,#3b5674,#8a7c6a);color:#fff;display:flex;align-items:center}
+.hero-mini h3{font-size:26px;letter-spacing:-.6px}.hero-mini h3 em{font-style:normal;color:#ffb79f}
+
+/* ---------- A : recherche intégrée ---------- */
+.hA{display:flex;align-items:center;gap:18px;height:80px;border-bottom:1px solid var(--line)}
+.pill{flex:1;max-width:560px;margin:0 auto;display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;box-shadow:0 3px 12px rgba(0,0,0,.08);padding:6px 6px 6px 8px}
+.pill .seg{padding:4px 14px;border-right:1px solid var(--line);font-size:13px;line-height:1.25;flex:1}
+.pill .seg:last-of-type{border:0}
+.pill .seg b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--navy)}
+.pill .seg span{color:var(--muted)}
+.pill .go{width:40px;height:40px;border-radius:50%;background:var(--accent);display:grid;place-items:center;flex:none}
+.hA-sub{display:flex;gap:26px;justify-content:center;height:46px;align-items:center;font-size:14px;font-weight:600;color:#4b5563;border-bottom:1px solid var(--line)}
+.hA-sub a.on{color:var(--navy);box-shadow:inset 0 -3px 0 var(--accent);padding:12px 0}
+
+/* ---------- B : double barre ---------- */
+.top-util{background:var(--navy);color:#c6cfda;font-size:12.5px}
+.top-util .c{display:flex;justify-content:space-between;height:36px;align-items:center}
+.top-util .c div{display:flex;gap:18px;align-items:center}
+.top-util b{color:#fff}
+.hB{display:flex;align-items:center;gap:20px;height:78px;border-bottom:1px solid var(--line)}
+.modes{display:flex;gap:6px;margin:0 auto;background:var(--sand);padding:5px;border-radius:14px}
+.modes a{padding:10px 18px;border-radius:10px;font-weight:700;font-size:14px;color:var(--muted);display:flex;gap:7px;align-items:center}
+.modes a.on{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(18,38,63,.1)}
+.dot{width:8px;height:8px;border-radius:50%}
+
+/* ---------- C : transparent sur hero ---------- */
+.hC-wrap{background:linear-gradient(105deg,rgba(18,38,63,.95),rgba(18,38,63,.6)),linear-gradient(135deg,#3b5674,#8a7c6a);color:#fff}
+.hC{display:flex;align-items:center;gap:24px;height:84px}
+.hC .logo{color:#fff}.hC .logo small{color:#c6cfda}
+.hC nav{display:flex;gap:4px;margin-left:auto;align-items:center}
+.hC nav a,.hC nav .nav-dd{padding:9px 13px;border-radius:10px;font-weight:600;font-size:14px;color:#e3e9f0;position:relative}
+.hC nav a:hover,.hC nav .open{background:rgba(255,255,255,.12)}
+.mega{position:absolute;top:100%;left:0;margin-top:10px;background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.25);padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:6px;width:440px;z-index:5}
+.mega a{display:flex!important;gap:12px;align-items:flex-start;color:var(--ink)!important;padding:12px!important}
+.mega a:hover{background:var(--sand)!important}
+.mega .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:18px;flex:none}
+.mega b{display:block;color:var(--navy);font-size:14px}
+.mega small{color:var(--muted);font-size:12px;font-weight:500}
+.hC .ghost{border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px}
+.hC .lang{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+.hC-hero{padding:40px 0 70px;min-height:330px}
+.hC-hero h3{font-size:34px;letter-spacing:-.8px;max-width:560px}.hC-hero h3 em{font-style:normal;color:#ffb79f}
+
+/* ---------- D : minimal + tiroir ---------- */
+.hD{display:flex;align-items:center;gap:14px;height:72px;border-bottom:1px solid var(--line)}
+.hD .right{margin-left:auto;display:flex;gap:10px;align-items:center}
+.burger{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 14px}
+.burger .av{width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.drawer{position:absolute;top:0;right:0;bottom:0;width:320px;background:#fff;box-shadow:-20px 0 50px rgba(0,0,0,.15);padding:22px;display:flex;flex-direction:column;gap:6px;z-index:4}
+.drawer h4{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:12px 0 4px}
+.drawer a{padding:10px 12px;border-radius:10px;font-weight:600;font-size:14px;display:flex;gap:10px;align-items:center}
+.drawer a:hover{background:var(--sand)}
+.drawer .close{align-self:flex-end;font-size:20px;color:var(--muted)}
+.dim{position:absolute;inset:0;background:rgba(18,38,63,.35);z-index:3}
+.hD-body{height:540px;background:var(--sand);position:relative}
+.hD-body .hero-mini{height:100%}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Propositions de header — Darek</h1>
+  <p class="intro">4 directions différentes pour l'en-tête du site. Chaque maquette montre le header en situation, au-dessus du début de la page d'accueil.</p>
+
+  <!-- ===== A ===== -->
+  <section class="prop">
+    <div class="prop-head"><span class="tag">A</span><div><h2>Recherche intégrée</h2><p>Inspiré d'Airbnb : la recherche est accessible depuis le header sur toutes les pages, les modes sont juste en dessous.</p></div></div>
+    <div class="frame">
+      <div class="c hA">
+        <a class="logo"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Darek<small>De particulier à particulier</small></span></a>
+        <div class="pill">
+          <div class="seg"><b>Où ?</b><span>Wilaya, commune…</span></div>
+          <div class="seg"><b>Type</b><span>Tous les biens</span></div>
+          <div class="seg"><b>Budget</b><span>Indifférent</span></div>
+          <span class="go"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+        </div>
+        <a class="btn-pub">＋ Publier</a>
+        <span class="lang">🌐 FR</span>
+        <a class="icon-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+      </div>
+      <div class="c hA-sub"><a class="on">Vente</a><a>Location</a><a>Colocation</a><a>Vacances</a><span style="color:var(--line)">|</span><a>🗺 Carte</a><a>À propos</a><a>Comment ça marche</a></div>
+      <div class="hero-mini"><div class="c"><h3>Achetez, louez, partagez <em>sans intermédiaire</em>.</h3></div></div>
+    </div>
+    <div class="pros"><span><b>＋</b> recherche toujours visible</span><span><b>＋</b> très moderne</span><span>— header plus haut (2 lignes)</span></div>
+  </section>
+
+  <!-- ===== B ===== -->
+  <section class="prop">
+    <div class="prop-head"><span class="tag">B</span><div><h2>Double barre</h2><p>Une petite barre bleu nuit pour les infos pratiques, et une barre principale centrée sur les 4 modes, comme des onglets.</p></div></div>
+    <div class="frame">
+      <div class="top-util"><div class="c"><div><span>📞 <b>0550 00 00 00</b></span><span>✉ contact@darek.dz</span><span>0 DA de commission</span></div><div><a>À propos</a><a>Comment ça marche</a><a>Contact</a><span>🌐 FR · AR · EN</span></div></div></div>
+      <div class="c hB">
+        <a class="logo"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Darek<small>De particulier à particulier</small></span></a>
+        <div class="modes">
+          <a class="on"><span class="dot" style="background:var(--navy)"></span>Vente</a>
+          <a><span class="dot" style="background:var(--green)"></span>Location</a>
+          <a><span class="dot" style="background:var(--violet)"></span>Colocation</a>
+          <a><span class="dot" style="background:var(--accent)"></span>Vacances</a>
+        </div>
+        <a class="icon-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> Connexion</a>
+        <a class="btn-pub">＋ Publier une annonce</a>
+      </div>
+      <div class="hero-mini"><div class="c"><h3>Achetez, louez, partagez <em>sans intermédiaire</em>.</h3></div></div>
+    </div>
+    <div class="pros"><span><b>＋</b> les 4 modes très visibles</span><span><b>＋</b> rassurant (téléphone, « 0 DA »)</span><span>— plus classique</span></div>
+  </section>
+
+  <!-- ===== C ===== -->
+  <section class="prop">
+    <div class="prop-head"><span class="tag">C</span><div><h2>Transparent + menu déroulant</h2><p>Le header se fond dans la photo d'accueil (il devient blanc au défilement). « Rechercher » ouvre un menu illustré avec les 4 modes.</p></div></div>
+    <div class="frame">
+      <div class="hC-wrap">
+        <div class="c hC">
+          <a class="logo"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Darek<small>De particulier à particulier</small></span></a>
+          <nav>
+            <span class="open nav-dd">Rechercher ▾
+              <div class="mega">
+                <a><span class="ic" style="background:#e7ebf1">🏠</span><span><b>Vente</b><small>Acheter sans frais d'agence</small></span></a>
+                <a><span class="ic" style="background:#e5f4ef">🔑</span><span><b>Location</b><small>Louer au propriétaire</small></span></a>
+                <a><span class="ic" style="background:#efe8fb">👥</span><span><b>Colocation</b><small>Partager les frais</small></span></a>
+                <a><span class="ic" style="background:var(--soft)">🌴</span><span><b>Vacances</b><small>Séjours courts</small></span></a>
+              </div>
+            </span>
+            <a>🗺 Carte</a><a>Comment ça marche</a><a>À propos</a>
+          </nav>
+          <span class="lang">🌐 FR</span>
+          <a class="ghost">Connexion</a>
+          <a class="btn-pub">＋ Publier</a>
+        </div>
+        <div class="c hC-hero"><h3>Achetez, louez, partagez <em>sans intermédiaire</em>.</h3></div>
+      </div>
+    </div>
+    <div class="pros"><span><b>＋</b> le plus élégant / immersif</span><span><b>＋</b> header léger</span><span>— les modes sont cachés dans un menu</span></div>
+  </section>
+
+  <!-- ===== D ===== -->
+  <section class="prop">
+    <div class="prop-head"><span class="tag">D</span><div><h2>Minimal + tiroir</h2><p>Juste le logo, « Publier » et un bouton menu/profil. Tout le reste s'ouvre dans un panneau latéral (même affichage sur ordinateur et mobile).</p></div></div>
+    <div class="frame">
+      <div class="c hD">
+        <a class="logo"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Darek<small>De particulier à particulier</small></span></a>
+        <div class="right">
+          <span class="lang">🌐 FR</span>
+          <a class="btn-pub">＋ Publier une annonce</a>
+          <span class="burger">☰ <span class="av">IM</span></span>
+        </div>
+      </div>
+      <div class="hD-body">
+        <div class="hero-mini"><div class="c"><h3>Achetez, louez, partagez <em>sans intermédiaire</em>.</h3></div></div>
+        <div class="dim"></div>
+        <div class="drawer">
+          <span class="close">✕</span>
+          <h4>Rechercher</h4>
+          <a>🏠 Vente</a><a>🔑 Location</a><a>👥 Colocation</a><a>🌴 Vacances</a><a>🗺 Recherche sur la carte</a>
+          <h4>Mon compte</h4>
+          <a>📋 Mes annonces</a><a>♥ Favoris</a>
+          <h4>Darek</h4>
+          <a>À propos</a><a>Comment ça marche</a><a>Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="pros"><span><b>＋</b> très épuré</span><span><b>＋</b> identique sur mobile</span><span>— navigation en un clic de plus</span></div>
+  </section>
+</div>
+</body>
+</html>

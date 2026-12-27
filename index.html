@@ -5,13 +5,16 @@
 <title>Darek — Immobilier de particulier à particulier</title>
 <meta name="description" content="Vente, location, colocation et vacances entre particuliers en Algérie. Sans agence, sans commission.">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
 <div id="site-header"></div>
 
 <section class="hero">
-  <div class="container">
+  <!-- Slider : grandes villes d'Algérie (photos Wikimedia Commons, licences CC) -->
+  <div class="hero-slides" id="heroSlides" aria-hidden="true"></div>
+  <div class="hero-caption" id="heroCaption"></div>
+  <div class="container hero-content">
     <h1 data-i18n="hero.title"></h1>
     <p class="lead" data-i18n="hero.lead"></p>
     <div id="search"></div>
@@ -79,13 +82,38 @@
 <div id="site-footer"></div>
 
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="js/data.js?v=3"></script>
+<script src="js/data.js?v=9"></script>
 <script src="js/i18n.js"></script>
-<script src="js/layout.js?v=3"></script>
-<script src="js/search.js?v=3"></script>
-<script src="js/map.js?v=3"></script>
+<script src="js/layout.js?v=9"></script>
+<script src="js/search.js?v=9"></script>
+<script src="js/map.js?v=9"></script>
 <script>
 document.addEventListener('darek:ready', ()=>{
+  /* ---------- Slider de la 1re section ---------- */
+  const FP = f => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f) + '?width=1920';
+  const SLIDES = [
+    {city:'Alger', place:'Maqam Echahid', imgs:['Martyrs_Memorial._Algiers,_Algeria.jpg','Alger_Memorial-du-Martyr_IMG_1160.JPG','Algeri08.jpg']},
+    {city:'Oran', place:'Place du 1er Novembre', imgs:['Mairie_d_oran.JPG','Oran_facade_maritime.JPG','ChapelleSantaCruz.jpeg']},
+    {city:'Constantine', place:'Gorges du Rhumel et ponts', imgs:['Gorges_du_Rhummel_&_ponts.jpg','Constantine10.JPG']}
+  ];
+  const box = document.getElementById('heroSlides'), cap = document.getElementById('heroCaption');
+  box.innerHTML = SLIDES.map((sl,i)=>`<div class="hero-slide${i===0?' on':''}"><img alt="${sl.place}, ${sl.city}" src="${FP(sl.imgs[0])}" data-alt="${sl.imgs.slice(1).join('|')}" ${i?'loading="lazy"':''}></div>`).join('');
+  // si une photo ne se charge pas, on essaie la suivante de la liste
+  box.querySelectorAll('img').forEach(img=>img.addEventListener('error', ()=>{
+    const rest = (img.dataset.alt||'').split('|').filter(Boolean);
+    if(rest.length){ img.dataset.alt = rest.slice(1).join('|'); img.src = FP(rest[0]); } else img.remove();
+  }));
+  cap.innerHTML = `<span class="hc-text"></span><span class="hc-dots">${SLIDES.map((_,i)=>`<button type="button" data-slide="${i}" aria-label="${SLIDES[i].city}"></button>`).join('')}</span>`;
+  let cur = 0, timer;
+  const show = i=>{
+    cur = (i + SLIDES.length) % SLIDES.length;
+    box.querySelectorAll('.hero-slide').forEach((el,k)=>el.classList.toggle('on', k===cur));
+    cap.querySelectorAll('[data-slide]').forEach((b,k)=>b.classList.toggle('on', k===cur));
+    cap.querySelector('.hc-text').innerHTML = `${SLIDES[cur].place}, <b>${SLIDES[cur].city}</b>`;
+  };
+  const start = ()=>{ clearInterval(timer); timer = setInterval(()=>show(cur+1), 6000); };
+  cap.addEventListener('click', e=>{ const b=e.target.closest('[data-slide]'); if(b){ show(+b.dataset.slide); start(); } });
+  show(0); start();
   SearchBox(document.getElementById('search'), {state:{...stateFromURL(), mode:'vente'}});
   document.getElementById('statCount').textContent = fmtNum(12480 + LISTINGS.length);
   const imgs = {vente:IMG.villa3, location:IMG.liv1, colocation:IMG.liv3, vacances:IMG.villa2};

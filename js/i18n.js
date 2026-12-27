@@ -3,6 +3,7 @@
    ========================================================== */
 const I18N = {
 fr:{
+ 'hs.ph':'Rechercher : ville, quartier, type de bien…','res.for':'résultat(s) pour','res.all':'Tous','hs.what':'Que cherchez-vous ?','hs.where':'Où ?',
  'map.title':'Rechercher sur la carte','map.sub':'Cliquez sur une wilaya pour afficher tous ses biens, puis zoomez pour voir chaque annonce.',
  'map.list':'Liste','map.split':'Liste + carte','map.map':'Carte','map.moving':'Rechercher quand je déplace la carte','map.see':'Voir l\'annonce',
  'map.hint':'Cliquez sur une wilaya pour voir ses biens','map.all':'Toute l\'Algérie','map.inArea':'dans la zone visible',
@@ -56,6 +57,7 @@ fr:{
  'misc.saved':'Ajouté aux favoris','misc.unsaved':'Retiré des favoris','misc.welcome':'Bienvenue',
 },
 ar:{
+ 'hs.ph':'ابحث: مدينة، حي، نوع العقار…','res.for':'نتيجة لـ','res.all':'الكل','hs.what':'عن ماذا تبحث؟','hs.where':'أين؟',
  'map.title':'البحث على الخريطة','map.sub':'انقر على ولاية لعرض كل عقاراتها، ثم قرّب لرؤية كل إعلان.',
  'map.list':'قائمة','map.split':'قائمة + خريطة','map.map':'خريطة','map.moving':'البحث عند تحريك الخريطة','map.see':'عرض الإعلان',
  'map.hint':'انقر على ولاية لرؤية عقاراتها','map.all':'كل الجزائر','map.inArea':'في المنطقة الظاهرة',
@@ -113,6 +115,7 @@ ar:{
  'v.Neuf':'جديد','v.Très bon état':'حالة ممتازة','v.Bon état':'حالة جيدة','v.À rafraîchir':'يحتاج تجديداً خفيفاً','v.À rénover':'يحتاج ترميماً'
 },
 en:{
+ 'hs.ph':'Search: town, district, property type…','res.for':'result(s) for','res.all':'All','hs.what':'What are you looking for?','hs.where':'Where?',
  'map.title':'Search on the map','map.sub':'Click a province to show all its properties, then zoom in to see each listing.',
  'map.list':'List','map.split':'List + map','map.map':'Map','map.moving':'Search as I move the map','map.see':'View listing',
  'map.hint':'Click a province to see its properties','map.all':'All of Algeria','map.inArea':'in the visible area',

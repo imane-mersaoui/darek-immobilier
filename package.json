@@ -1,0 +1,10 @@
+{
+  "name": "darek-immobilier",
+  "version": "1.0.0",
+  "description": "Darek - plateforme immobilière entre particuliers (maquette front)",
+  "private": true,
+  "scripts": {
+    "start": "npx --yes live-server --port=5500 --open=index.html",
+    "dev": "npx --yes live-server --port=5500 --open=index.html"
+  }
+}

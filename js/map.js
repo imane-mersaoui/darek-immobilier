@@ -8,10 +8,14 @@ const _nrm = x => (x||'').toString().normalize('NFD').replace(/[\u0300-\u036f]/g
    Aucun n'exige de clé. Si un fournisseur ne répond pas, on passe automatiquement au suivant.
    Pour utiliser MapTiler (clé gratuite sur https://cloud.maptiler.com), collez votre clé ci-dessous. */
 const MAP_CONFIG = { maptilerKey: '' };
+const IS_LOCAL = location.protocol==='file:' || /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname);
+const OSM_TILES = {url:'https://tile.openstreetmap.org/{z}/{x}/{y}.png', opt:{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', referrerPolicy:'strict-origin-when-cross-origin'}};
+const ESRI_TILES = {url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', opt:{attribution:'Tiles &copy; Esri — sources : Esri, HERE, OpenStreetMap'}};
 const TILE_PROVIDERS = [
   ...(MAP_CONFIG.maptilerKey ? [{url:`https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=${MAP_CONFIG.maptilerKey}`, opt:{attribution:'&copy; MapTiler &copy; OpenStreetMap', tileSize:512, zoomOffset:-1}}] : []),
-  {url:'https://tile.openstreetmap.org/{z}/{x}/{y}.png', opt:{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}},
-  {url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', opt:{attribution:'Tiles &copy; Esri'}}
+  // En local (localhost / 127.0.0.1 / fichier), les serveurs OpenStreetMap renvoient « Access blocked » :
+  // on utilise alors Esri en premier. En ligne (GitHub Pages, domaine), OpenStreetMap passe en premier.
+  ...(IS_LOCAL ? [ESRI_TILES, OSM_TILES] : [OSM_TILES, ESRI_TILES])
 ];
 let TILE_INDEX = 0; // mémorisé pour les autres cartes de la page
 function addTiles(map, el){

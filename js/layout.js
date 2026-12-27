@@ -81,9 +81,11 @@ function renderHeader(){
     <nav class="main-nav" id="mainNav">
       ${a('a-propos.html','nav.about',page==='a-propos.html')}
       ${a('comment-ca-marche.html','nav.how',page==='comment-ca-marche.html')}
-      <span class="nav-sep"></span>
-      ${['vente','location','colocation','vacances'].map(m=>a('annonces.html?mode='+m,'nav.'+m,page==='annonces.html'&&mode===m)).join('')}
     </nav>
+    <form class="hsearch" id="hsearch" action="annonces.html" role="search">
+      <input id="hsInput" name="q" type="search" autocomplete="off" placeholder="${t('hs.ph')}" aria-label="${t('f.search')}">
+      <button class="hs-go" aria-label="${t('f.search')}">${ICON.search}</button>
+    </form>
     <div class="header-actions">
       ${u ? `<a class="user-link" href="connexion.html">${ICON.user}<span class="txt">${u.name.split(' ')[0]}</span></a>`
           : `<a class="user-link" href="connexion.html">${ICON.user}<span class="txt" data-i18n="nav.login"></span></a>`}
@@ -96,6 +98,7 @@ function renderHeader(){
         </div>
       </div>
       <a href="publier.html" class="btn btn-publish">${ICON.plus}<span class="txt-long" data-i18n="nav.publish"></span></a>
+      <button class="hs-mobile" id="hsMobile" aria-label="${t('f.search')}">${ICON.search}</button>
       <button class="burger" id="burger" aria-label="Menu">${ICON.menu}</button>
     </div>
   </div></header>`;
@@ -103,6 +106,15 @@ function renderHeader(){
   document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
   document.getElementById('burger').onclick = ()=>document.getElementById('mainNav').classList.toggle('open');
   document.addEventListener('click',()=>document.getElementById('langMenu')?.classList.remove('open'));
+  initHeaderSearch();
+}
+
+/* ---------- Barre de recherche globale du header ---------- */
+function initHeaderSearch(){
+  const form = document.getElementById('hsearch'), input = document.getElementById('hsInput');
+  input.value = new URLSearchParams(location.search).get('q') || '';
+  form.addEventListener('submit', e=>{ if(!input.value.trim()){ e.preventDefault(); input.focus(); } });
+  document.getElementById('hsMobile').onclick = e=>{ e.stopPropagation(); form.classList.toggle('mobile-show'); input.focus(); };
 }
 
 function renderFooter(){

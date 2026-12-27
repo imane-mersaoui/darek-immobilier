@@ -18,12 +18,12 @@ const MORE = {
 };
 const TRI = {furn:'f.furnished',park:'f.parking',lift:'f.elevator',nego:'f.negotiable',pmr:'f.access',common:'f.common',wifi:'f.internet',kitchen:'f.kitchen'};
 const PRESETS = {vente:[10e6,20e6,40e6,80e6],location:[30000,50000,100000,200000],colocation:[10000,15000,20000,30000],vacances:[5000,10000,20000,40000]};
-const KEYS = ['mode','loc','type','rooms','dur','pmin','pmax','smin','smax','year','furn','park','heat','lift','cond','nego','pmr','coloc','sdb','common','arr','dep','guests','wifi','kitchen'];
+const KEYS = ['q','mode','loc','type','rooms','dur','pmin','pmax','smin','smax','year','furn','park','heat','lift','cond','nego','pmr','coloc','sdb','common','arr','dep','guests','wifi','kitchen'];
 
 function stateFromURL(){
   const p = new URLSearchParams(location.search), s = {};
   KEYS.forEach(k=>s[k]=p.get(k)||'');
-  if(!MODES.includes(s.mode)) s.mode='vente';
+  if(!MODES.includes(s.mode)) s.mode = s.q ? 'all' : 'vente';
   s.rooms = s.rooms ? s.rooms.split(',') : [];
   s.guests = s.guests ? +s.guests : 0;
   return s;
@@ -40,16 +40,21 @@ function stateToQuery(s){
 const norm = x => (x||'').toString().normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
 function triOK(want, has){ return !want || (want==='1' ? !!has : !has); }
 
+function matchQuery(l, query){
+  const hay = norm([l.title,l.type,tv(l.type),l.city,l.district,l.description,t('mode.'+l.mode),l.mode,l.rooms?('f'+l.rooms):''].join(' '));
+  return norm(query).split(/\s+/).filter(Boolean).every(w=>hay.includes(w));
+}
 function filterListings(s){
   return LISTINGS.filter(l=>{
-    if(l.mode!==s.mode) return false;
+    if(s.mode!=='all' && l.mode!==s.mode) return false;
+    if(s.q && !matchQuery(l, s.q)) return false;
     if(s.loc && !norm(l.city+' '+l.district).includes(norm(s.loc))) return false;
     if(s.type && l.type!==s.type) return false;
     if(s.rooms.length && !s.rooms.some(r=> r==='5' ? l.rooms>=5 : l.rooms===+r)) return false;
     if(s.dur && l.duration && l.duration!==s.dur) return false;
     if(s.pmin && l.price < +s.pmin) return false;
     if(s.pmax && l.price > +s.pmax) return false;
-    const more = MORE[s.mode];
+    const more = MORE[s.mode] || [];
     if(more.includes('surface')){ if(s.smin && l.surface < +s.smin) return false; if(s.smax && l.surface > +s.smax) return false; }
     if(more.includes('year') && s.year && (!l.year || l.year < +s.year)) return false;
     if(more.includes('heat') && s.heat && l.heating!==s.heat) return false;

@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Annonces — Darek</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=9">
 <style>@media (max-width:900px){.vt-split{display:none!important}}</style>
 </head>
 <body>
@@ -30,6 +30,7 @@
         </select></label>
     </div>
   </div>
+  <div class="qbar" id="qbar"></div>
   <div class="active-filters" id="activeFilters"></div>
 
   <div class="results-split" id="split">
@@ -48,11 +49,11 @@
 <div id="site-footer"></div>
 
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="js/data.js?v=3"></script>
+<script src="js/data.js?v=9"></script>
 <script src="js/i18n.js"></script>
-<script src="js/layout.js?v=3"></script>
-<script src="js/search.js?v=3"></script>
-<script src="js/map.js?v=3"></script>
+<script src="js/layout.js?v=9"></script>
+<script src="js/search.js?v=9"></script>
+<script src="js/map.js?v=9"></script>
 <script>
 document.addEventListener('darek:ready', ()=>{
   const sortSel = document.getElementById('sort');
@@ -82,11 +83,14 @@ document.addEventListener('darek:ready', ()=>{
   function mountSearch(){
     const old = document.getElementById('search'), fresh = old.cloneNode(false);
     old.replaceWith(fresh);
+    document.querySelector('.results-top').style.display = state.mode==='all' ? 'none' : '';
+    if(state.mode==='all') return;
     SearchBox(fresh, {state:{...state, rooms:[...state.rooms]}, onSearch:s=>{ moveCb.checked=false; run(s); }});
   }
 
   function chips(s){
     const out = [];
+    if(s.q) out.push(`<span class="loc-chip" id="clearQ">« ${s.q.replace(/</g,'&lt;')} » ✕</span>`);
     if(s.loc) out.push(`<span class="loc-chip" id="clearLoc">📍 ${s.loc} ✕</span>`);
     if(moveCb.checked) out.push(`<span class="loc-chip">🗺 ${t('map.inArea')}</span>`);
     if(s.type) out.push(tv(s.type));
@@ -124,10 +128,22 @@ document.addEventListener('darek:ready', ()=>{
     else if(so==='surface') list.sort((a,b)=>b.surface-a.surface);
     else list.sort((a,b)=>b.posted.localeCompare(a.posted));
 
-    document.getElementById('resTitle').textContent = `${list.length} ${t('res.title')} — ${t('mode.'+s.mode)}${s.loc?' · '+s.loc:''}`;
+    document.getElementById('resTitle').textContent = s.q
+      ? `${list.length} ${t('res.for')} « ${s.q} »${s.mode!=='all'?' — '+t('mode.'+s.mode):''}`
+      : `${list.length} ${t('res.title')} — ${t('mode.'+s.mode)}${s.loc?' · '+s.loc:''}`;
+    // recherche globale : onglets par mode avec le nombre de résultats
+    const qbar = document.getElementById('qbar');
+    if(s.q){
+      const base = {...s, loc:s.loc};
+      const count = m => filterListings({...base, mode:m}).length;
+      qbar.innerHTML = ['all',...MODES].map(m=>`<button type="button" class="${s.mode===m?'on':''}" data-qm="${m}">${m==='all'?t('res.all'):t('mode.'+m)} <span>${count(m)}</span></button>`).join('');
+      qbar.querySelectorAll('[data-qm]').forEach(b=>b.onclick=()=>{ state={...state, mode:b.dataset.qm}; mountSearch(); run(state); });
+    } else qbar.innerHTML = '';
     document.getElementById('activeFilters').innerHTML = chips(s);
     const cl = document.getElementById('clearLoc');
     if(cl) cl.onclick = ()=>{ state.loc=''; mountSearch(); dmap.reset(); run(state, true); };
+    const cq = document.getElementById('clearQ');
+    if(cq) cq.onclick = ()=>{ state={...state, q:'', mode: state.mode==='all'?'vente':state.mode}; const hi=document.getElementById('hsInput'); if(hi) hi.value=''; mountSearch(); run(state); };
     document.getElementById('results').innerHTML = list.length ? list.map(cardHTML).join('')
       : `<div class="empty" style="grid-column:1/-1"><h3>${t('res.empty')}</h3><p>${t('res.emptySub')}</p></div>`;
     document.querySelectorAll('#results .card').forEach(c=>{
