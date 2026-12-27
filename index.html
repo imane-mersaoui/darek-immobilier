@@ -5,7 +5,7 @@
 <title>Darek — Immobilier de particulier à particulier</title>
 <meta name="description" content="Vente, location, colocation et vacances entre particuliers en Algérie. Sans agence, sans commission.">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="css/style.css?v=9">
+<link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
 <div id="site-header"></div>
@@ -82,11 +82,11 @@
 <div id="site-footer"></div>
 
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="js/data.js?v=9"></script>
-<script src="js/i18n.js"></script>
-<script src="js/layout.js?v=9"></script>
-<script src="js/search.js?v=9"></script>
-<script src="js/map.js?v=9"></script>
+<script src="js/data.js?v=10"></script>
+<script src="js/i18n.js?v=10"></script>
+<script src="js/layout.js?v=10"></script>
+<script src="js/search.js?v=10"></script>
+<script src="js/map.js?v=10"></script>
 <script>
 document.addEventListener('darek:ready', ()=>{
   /* ---------- Slider de la 1re section ---------- */
@@ -103,13 +103,12 @@ document.addEventListener('darek:ready', ()=>{
     const rest = (img.dataset.alt||'').split('|').filter(Boolean);
     if(rest.length){ img.dataset.alt = rest.slice(1).join('|'); img.src = FP(rest[0]); } else img.remove();
   }));
-  cap.innerHTML = `<span class="hc-text"></span><span class="hc-dots">${SLIDES.map((_,i)=>`<button type="button" data-slide="${i}" aria-label="${SLIDES[i].city}"></button>`).join('')}</span>`;
+  cap.innerHTML = `<span class="hc-dots">${SLIDES.map((_,i)=>`<button type="button" data-slide="${i}" aria-label="${SLIDES[i].city}"></button>`).join('')}</span>`;
   let cur = 0, timer;
   const show = i=>{
     cur = (i + SLIDES.length) % SLIDES.length;
     box.querySelectorAll('.hero-slide').forEach((el,k)=>el.classList.toggle('on', k===cur));
     cap.querySelectorAll('[data-slide]').forEach((b,k)=>b.classList.toggle('on', k===cur));
-    cap.querySelector('.hc-text').innerHTML = `${SLIDES[cur].place}, <b>${SLIDES[cur].city}</b>`;
   };
   const start = ()=>{ clearInterval(timer); timer = setInterval(()=>show(cur+1), 6000); };
   cap.addEventListener('click', e=>{ const b=e.target.closest('[data-slide]'); if(b){ show(+b.dataset.slide); start(); } });

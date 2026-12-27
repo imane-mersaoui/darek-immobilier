@@ -409,18 +409,24 @@ section.block{padding:70px 0}
 .hsearch{margin-inline:8px 4px}
 @media (max-width:1280px){ .hsearch{margin-inline:auto} }
 
-/* ---------- Slider de la 1re section ---------- */
-.hero-slides{position:absolute;inset:0;z-index:0}
+/* ---------- Slider de la 1re section ----------
+   La photo occupe la partie droite de la section (le monument reste visible),
+   le côté gauche se fond dans le bleu nuit pour la lisibilité du texte. */
+.hero-slides{position:absolute;top:0;bottom:0;right:0;width:62%;z-index:0}
 .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
 .hero-slide.on{opacity:1}
-.hero-slide img{width:100%;height:100%;object-fit:cover;object-position:center 40%;transform:scale(1.04);transition:transform 7s ease-out}
-.hero-slide.on img{transform:scale(1)}
-.hero-slides::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(13,28,47,.92) 0%,rgba(13,28,47,.72) 42%,rgba(13,28,47,.30) 100%)}
+.hero-slide img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero-slides::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 0%,rgba(18,38,63,.75) 22%,rgba(18,38,63,.25) 55%,rgba(18,38,63,.10) 100%)}
 .hero-content{position:relative;z-index:2}
-.hero-caption{position:absolute;z-index:1;right:4%;bottom:62px;display:flex;align-items:center;gap:14px;font-size:13px;color:rgba(255,255,255,.85)}
-.hero-caption b{color:#fff}
+.hero-caption{position:absolute;z-index:1;right:4%;bottom:62px;display:flex}
 .hc-dots{display:flex;gap:6px}
-.hc-dots button{width:22px;height:3px;border:0;border-radius:2px;background:rgba(255,255,255,.4);cursor:pointer;padding:0}
+.hc-dots button{width:22px;height:3px;border:0;border-radius:2px;background:rgba(255,255,255,.45);cursor:pointer;padding:0}
 .hc-dots button.on{background:#fff;width:34px}
+html[dir="rtl"] .hero-slides{right:auto;left:0}
+html[dir="rtl"] .hero-slides::after{background:linear-gradient(270deg,var(--navy) 0%,rgba(18,38,63,.75) 22%,rgba(18,38,63,.25) 55%,rgba(18,38,63,.10) 100%)}
 html[dir="rtl"] .hero-caption{right:auto;left:4%}
-@media (max-width:900px){ .hero-caption{bottom:20px;right:50%;transform:translateX(50%);white-space:nowrap} }
+@media (max-width:900px){
+  .hero-slides{width:100%}
+  .hero-slides::after{background:linear-gradient(180deg,rgba(18,38,63,.85),rgba(18,38,63,.65))}
+  .hero-caption{bottom:20px;right:50%;transform:translateX(50%)}
+}
