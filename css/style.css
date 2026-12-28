@@ -5,7 +5,7 @@
 
 :root{
   --navy:#12263f; --navy-2:#1d3a5c; --ink:#1b2430; --muted:#6b7684;
-  --accent:#e4572e; --accent-d:#c8441e; --accent-soft:#fdeee8;
+  --accent:#0F6B4F; --accent-d:#08422F; --accent-soft:#E5F1EB;
   --green:#1f8a70; --green-soft:#e5f4ef;
   --sand:#f6f3ee; --line:#e6e1d8; --white:#fff;
   --radius:14px; --shadow:0 10px 30px rgba(18,38,63,.10); --shadow-s:0 2px 10px rgba(18,38,63,.08);
@@ -42,7 +42,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .main-nav a:hover,.main-nav a.active{background:var(--sand);color:var(--navy)}
 .nav-sep{width:1px;height:22px;background:var(--line);margin:0 6px}
 .header-actions{display:flex;align-items:center;gap:10px}
-.btn-publish{background:var(--accent);color:#fff;padding:12px 18px;font-size:14.5px;box-shadow:0 6px 18px rgba(228,87,46,.35)}
+.btn-publish{background:var(--accent);color:#fff;padding:12px 18px;font-size:14.5px;box-shadow:0 6px 18px rgba(11,90,67,.35)}
 .btn-publish:hover{background:var(--accent-d);transform:translateY(-1px)}
 .user-link{white-space:nowrap;font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:10px}
 .user-link:hover{background:var(--sand)}
@@ -57,7 +57,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* ---------- Hero ---------- */
 .hero{position:relative;padding:70px 0 90px;color:#fff;background:var(--navy);overflow:hidden}
 .hero h1{font-size:clamp(30px,4.4vw,52px);line-height:1.1;letter-spacing:-1px;max-width:720px}
-.hero h1 em{font-style:normal;color:#ffb79f}
+.hero h1 em{font-style:normal;color:#A7DCC4}
 .hero p.lead{font-size:18px;opacity:.9;max-width:600px;margin:16px 0 30px}
 .hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .hero-badges span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600}
@@ -147,7 +147,7 @@ section.block{padding:70px 0}
 .card-img{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#cfd8e3,#e9e2d6)}
 .card-img img{width:100%;height:100%;object-fit:cover}
 .badge{position:absolute;top:12px;inset-inline-start:12px;background:#fff;color:var(--navy);font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
-.badge.vente{background:var(--navy);color:#fff}.badge.location{background:var(--green);color:#fff}.badge.colocation{background:#7a4fd0;color:#fff}.badge.vacances{background:var(--accent);color:#fff}
+.badge.vente{background:var(--navy);color:#fff}.badge.location{background:#3A6EA5;color:#fff}.badge.colocation{background:#7a4fd0;color:#fff}.badge.vacances{background:var(--accent);color:#fff}
 .fav{position:absolute;top:10px;inset-inline-end:10px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);border:0;cursor:pointer;display:grid;place-items:center}
 .fav.on svg{fill:var(--accent);stroke:var(--accent)}
 .card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -345,7 +345,7 @@ section.block{padding:70px 0}
 .wbubble:hover,.wbubble.on{background:var(--accent);transform:scale(1.08)}
 .ppin{transform:translate(-50%,-100%);background:#fff;color:var(--navy);font-weight:800;font-size:12.5px;padding:5px 9px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.25);white-space:nowrap;border:2px solid var(--navy);cursor:pointer;position:relative;transition:.12s}
 .ppin::after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--navy);border-bottom:0}
-.ppin.vente{border-color:var(--navy)}.ppin.location{border-color:var(--green)}.ppin.location::after{border-top-color:var(--green)}
+.ppin.vente{border-color:var(--navy)}.ppin.location{border-color:#3A6EA5}.ppin.location::after{border-top-color:#3A6EA5}
 .ppin.colocation{border-color:#7a4fd0}.ppin.colocation::after{border-top-color:#7a4fd0}
 .ppin.vacances{border-color:var(--accent)}.ppin.vacances::after{border-top-color:var(--accent)}
 .ppin:hover,.ppin.hl{background:var(--navy);color:#fff;transform:translate(-50%,-100%) scale(1.12);z-index:1000}

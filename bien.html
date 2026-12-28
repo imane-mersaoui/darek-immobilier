@@ -4,8 +4,8 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Annonce — Darek</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="css/style.css?v=21">
-<link rel="stylesheet" href="css/v2.css?v=21">
+<link rel="stylesheet" href="css/style.css?v=22">
+<link rel="stylesheet" href="css/v2.css?v=22">
 </head>
 <body class="dk-page">
 <div id="site-header"></div>
@@ -13,11 +13,11 @@
 <div id="site-footer"></div>
 
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="js/data.js?v=21"></script>
-<script src="js/i18n.js?v=21"></script>
-<script src="js/layout.js?v=21"></script>
-<script src="js/search.js?v=21"></script>
-<script src="js/map.js?v=21"></script>
+<script src="js/data.js?v=22"></script>
+<script src="js/i18n.js?v=22"></script>
+<script src="js/layout.js?v=22"></script>
+<script src="js/search.js?v=22"></script>
+<script src="js/map.js?v=22"></script>
 <script>
 document.addEventListener('darek:ready', ()=>{
   const root = document.getElementById('detail');
@@ -113,7 +113,7 @@ document.addEventListener('darek:ready', ()=>{
   }
 
   const mm = makeBaseMap(document.getElementById('miniMap'), {center:geoOf(l), zoom:14, scroll:false});
-  L.circle(geoOf(l), {radius:300, color:'#e4572e', weight:2, fillOpacity:.18}).addTo(mm);
+  L.circle(geoOf(l), {radius:300, color:'#0F6B4F', weight:2, fillOpacity:.18}).addTo(mm);
 
   const sim = LISTINGS.filter(x=>x.mode===l.mode && x.id!==l.id).sort((a,b)=>(b.city===l.city)-(a.city===l.city)).slice(0,4);
   document.getElementById('similar').innerHTML = sim.map(cardHTML).join('');
