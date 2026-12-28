@@ -129,3 +129,59 @@ document.addEventListener('darek:ready', ()=>{
   });
   drawForm(); drawOut(null);
 });
+
+
+/* ==========================================================
+   Comparateur de prix entre les endroits
+   Même prix de référence que l'estimation (base démo + annonces).
+   ========================================================== */
+function sectorFor(city, district, mode, type){
+  const base = (EST_BASE_M2[city]||100000) * (EST_COMMUNE[district]||1);
+  const comps = LISTINGS.filter(l=>l.mode===mode && l.city===city && l.surface>0 && (!district || l.district===district) && (type==='Terrain') === (l.type==='Terrain'));
+  const perM2 = comps.map(l=> mode==='vente' ? l.price/l.surface : (l.price*12/EST_RENT_YIELD)/l.surface).sort((a,b)=>a-b);
+  let m2 = base;
+  if(perM2.length){ const med = perM2[Math.floor(perM2.length/2)]; m2 = (base*2 + med*perM2.length)/(2+perM2.length); }
+  m2 *= 1 + (EST_TYPE[type]||0)/100;
+  if(mode==='location') m2 = m2 * EST_RENT_YIELD / 12;
+  return {m2, n:comps.length};
+}
+document.addEventListener('darek:ready', ()=>{
+  const ctl = document.getElementById('cmpControls'); if(!ctl) return;
+  const chart = document.getElementById('cmpChart'), table = document.getElementById('cmpTable');
+  const cs = {mode:'vente', type:'Appartement', places:[{city:'Alger',district:''},{city:'Oran',district:''},{city:'Constantine',district:''}]};
+  const da = n => fmtNum(Math.round(n/100)*100) + (LANG==='ar'?' دج':LANG==='en'?' DZD':' DA');
+  const optW = cur => Object.keys(EST_BASE_M2).map(w=>`<option value="${w}" ${w===cur?'selected':''}>${w}</option>`).join('');
+  function drawControls(){
+    ctl.innerHTML = `
+      <div class="est-modes" role="group"><button type="button" data-cm="vente" class="${cs.mode==='vente'?'on':''}">${t('mode.vente')}</button><button type="button" data-cm="location" class="${cs.mode==='location'?'on':''}">${t('mode.location')}</button></div>
+      <div class="form-row"><label for="cmpType">${t('f.type')}</label><select id="cmpType">${TYPES.vente.filter(v=>v!=='Autre').map(v=>`<option value="${v}" ${v===cs.type?'selected':''}>${tv(v)}</option>`).join('')}</select></div>
+      ${cs.places.map((p,i)=>`<div class="form-row cmp-place"><label>${t('cmp.place')} ${i+1}</label>${cs.places.length>2?`<button type="button" data-rm="${i}" aria-label="${t('cmp.remove')}">✕</button>`:''}
+        <select data-pc="${i}">${optW(p.city)}</select>
+        <input data-pd="${i}" list="cmpCommunes" placeholder="${t('p.commune')}" value="${p.district}" style="margin-top:8px"></div>`).join('')}
+      <button type="button" class="cmp-add" id="cmpAdd" ${cs.places.length>=4?'disabled':''}>+ ${t('cmp.add')}</button>
+      <datalist id="cmpCommunes">${COMMUNES.map(c=>`<option value="${c}">`).join('')}</datalist>`;
+  }
+  function drawResult(){
+    const rows = cs.places.map(p=>({...p, ...sectorFor(p.city, p.district.trim(), cs.mode, cs.type)}));
+    const max = Math.max(...rows.map(r=>r.m2)), min = Math.min(...rows.map(r=>r.m2)), avg = rows.reduce((a,r)=>a+r.m2,0)/rows.length;
+    const unit = cs.mode==='vente' ? ' / m²' : ' / m² '+t('card.month');
+    chart.innerHTML = rows.map(r=>`<div class="cmp-row ${r.m2===min?'min':''}"><div class="name">${r.district||r.city}<small>${r.district?r.city:t('cmp.whole')}</small></div>
+      <div class="cmp-track"><div class="cmp-fill" data-w="${(r.m2/max*100).toFixed(1)}"></div></div><div class="val">${da(r.m2)}${unit}</div></div>`).join('');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>chart.querySelectorAll('.cmp-fill').forEach(el=>el.style.width = el.dataset.w+'%')));
+    const ref = cs.mode==='vente' ? t('cmp.for100') : t('cmp.rent100');
+    table.innerHTML = `<table><thead><tr><th>${t('cmp.place')}</th><th class="num">${t('est.m2')}</th><th class="num">${ref}</th><th class="num">${t('cmp.vsavg')}</th><th class="num">${t('cmp.listings')}</th></tr></thead><tbody>
+      ${rows.map(r=>{ const d = Math.round((r.m2/avg-1)*100); return `<tr><td>${r.district?r.district+', ':''}${r.city}</td><td class="num">${da(r.m2)}</td><td class="num">${da(r.m2*100)}</td><td class="num ${d>0?'down':'up'}" style="color:${d>0?'#B53A18':'#1F8A70'}">${d>0?'+':''}${d} %</td><td class="num">${r.n}</td></tr>`; }).join('')}</tbody></table>`;
+  }
+  ctl.addEventListener('click', e=>{
+    const m = e.target.closest('[data-cm]'); if(m){ cs.mode = m.dataset.cm; drawControls(); drawResult(); }
+    const r = e.target.closest('[data-rm]'); if(r){ cs.places.splice(+r.dataset.rm,1); drawControls(); drawResult(); }
+    if(e.target.id==='cmpAdd' && cs.places.length<4){ cs.places.push({city:'Annaba',district:''}); drawControls(); drawResult(); }
+  });
+  ctl.addEventListener('change', e=>{
+    if(e.target.id==='cmpType') cs.type = e.target.value;
+    if(e.target.dataset.pc!==undefined){ cs.places[+e.target.dataset.pc].city = e.target.value; cs.places[+e.target.dataset.pc].district=''; drawControls(); }
+    if(e.target.dataset.pd!==undefined) cs.places[+e.target.dataset.pd].district = e.target.value;
+    drawResult();
+  });
+  drawControls(); drawResult();
+});

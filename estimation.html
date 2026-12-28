@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Estimer un bien — Darek</title>
-<link rel="stylesheet" href="css/style.css?v=20">
-<link rel="stylesheet" href="css/v2.css?v=20">
+<link rel="stylesheet" href="css/style.css?v=21">
+<link rel="stylesheet" href="css/v2.css?v=21">
 <style>
 .est{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:40px;align-items:start;padding:48px 0 96px}
 .est-form{background:#fff;border-radius:22px;padding:36px}
@@ -39,7 +39,30 @@
 .est-out .btn{width:100%;margin-top:24px}
 .est-note{font-size:13px;color:#C6CFDA;margin-top:16px;line-height:1.5}
 .est-empty{color:#C6CFDA;font-size:17px;line-height:1.5}
-.est-comps{padding-bottom:96px}
+.est-comps{padding-bottom:40px}
+.cmp{padding:48px 0 96px}
+.cmp-box{background:#fff;border-radius:22px;padding:32px}
+.cmp-controls{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;padding-bottom:26px;border-bottom:1px solid var(--dk-line)}
+.cmp-controls .form-row{margin:0;min-width:170px;flex:1}
+.cmp-controls .est-modes{margin:0}
+.cmp-place{position:relative}
+.cmp-place button{position:absolute;top:0;inset-inline-end:0;border:0;background:none;color:var(--dk-muted);font-weight:700;cursor:pointer;font-size:13px}
+.cmp-add{min-height:52px;border:1.5px dashed var(--dk-line);background:none;border-radius:14px;padding:0 18px;font:inherit;font-weight:700;color:var(--dk-navy);cursor:pointer}
+.cmp-add:disabled{opacity:.4;cursor:not-allowed}
+.cmp-chart{padding:28px 0 8px;display:grid;gap:14px}
+.cmp-row{display:grid;grid-template-columns:180px 1fr 150px;gap:16px;align-items:center}
+.cmp-row .name{font-weight:700}
+.cmp-row .name small{display:block;color:var(--dk-muted);font-weight:600;font-size:13px}
+.cmp-track{height:34px;border-radius:10px;background:var(--dk-cream);overflow:hidden}
+.cmp-fill{height:100%;border-radius:10px;background:var(--dk-navy);width:0;transition:width .7s cubic-bezier(.2,.7,.3,1)}
+.cmp-row.min .cmp-fill{background:var(--dk-orange)}
+.cmp-row .val{font-weight:800;text-align:end;white-space:nowrap}
+.cmp-table table{width:100%;border-collapse:collapse;margin-top:22px;font-size:15px}
+.cmp-table th{text-align:start;color:var(--dk-muted);font-weight:700;padding:10px 8px;border-bottom:1px solid var(--dk-line)}
+.cmp-table td{padding:12px 8px;border-bottom:1px solid var(--dk-line)}
+.cmp-table td.num{text-align:end;font-weight:700;white-space:nowrap}
+.cmp-note{font-size:13px;color:var(--dk-muted);margin-top:16px}
+@media (max-width:700px){.cmp-row{grid-template-columns:1fr;gap:6px}.cmp-row .val{text-align:start}.cmp-box{padding:22px 18px}}
 @media (max-width:1000px){.est{grid-template-columns:1fr}.est-out{position:static}}
 @media (max-width:600px){.est-grid,.est-checks{grid-template-columns:1fr}.est-form,.est-out{padding:24px 20px}}
 </style>
@@ -54,12 +77,21 @@
     <aside class="est-out" id="estOut" aria-live="polite"></aside>
   </div>
   <section class="est-comps" id="estComps"></section>
+  <section class="cmp" id="compare">
+    <div class="section-head"><div><h2 data-i18n="cmp.title"></h2><p data-i18n="cmp.sub"></p></div></div>
+    <div class="cmp-box">
+      <div class="cmp-controls" id="cmpControls"></div>
+      <div class="cmp-chart" id="cmpChart"></div>
+      <div class="cmp-table" id="cmpTable"></div>
+      <p class="cmp-note" data-i18n="est.demo"></p>
+    </div>
+  </section>
 </main>
 
 <div id="site-footer"></div>
-<script src="js/data.js?v=20"></script>
-<script src="js/i18n.js?v=20"></script>
-<script src="js/layout.js?v=20"></script>
-<script src="js/estimate.js?v=20"></script>
+<script src="js/data.js?v=21"></script>
+<script src="js/i18n.js?v=21"></script>
+<script src="js/layout.js?v=21"></script>
+<script src="js/estimate.js?v=21"></script>
 </body>
 </html>

@@ -146,3 +146,14 @@ document.addEventListener('DOMContentLoaded', ()=>{
   applyI18n();
   document.dispatchEvent(new Event('darek:ready'));
 });
+
+/* ---------- Apparition des photos ----------
+   Chaque photo d'annonce démarre transparente sur un fond animé (squelette),
+   puis apparaît en fondu quand elle a fini de se charger. */
+function markLoaded(img){ img.classList.add('is-loaded'); img.closest('.card-img,.dk-mode figure')?.classList.add('img-done'); }
+document.addEventListener('load', e=>{ if(e.target.tagName==='IMG') markLoaded(e.target); }, true);
+document.addEventListener('error', e=>{ if(e.target.tagName==='IMG') markLoaded(e.target); }, true);
+new MutationObserver(muts=>{ muts.forEach(m=>m.addedNodes.forEach(n=>{
+  if(n.nodeType!==1) return;
+  (n.tagName==='IMG' ? [n] : n.querySelectorAll('img')).forEach(img=>{ if(img.complete && img.naturalWidth) markLoaded(img); });
+})); }).observe(document.documentElement, {childList:true, subtree:true});
