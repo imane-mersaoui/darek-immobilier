@@ -4,8 +4,8 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Annonce — Darek</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="css/style.css?v=18">
-<link rel="stylesheet" href="css/v2.css?v=19">
+<link rel="stylesheet" href="css/style.css?v=20">
+<link rel="stylesheet" href="css/v2.css?v=20">
 </head>
 <body class="dk-page">
 <div id="site-header"></div>
@@ -13,11 +13,11 @@
 <div id="site-footer"></div>
 
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="js/data.js?v=18"></script>
-<script src="js/i18n.js?v=18"></script>
-<script src="js/layout.js?v=18"></script>
-<script src="js/search.js?v=18"></script>
-<script src="js/map.js?v=18"></script>
+<script src="js/data.js?v=20"></script>
+<script src="js/i18n.js?v=20"></script>
+<script src="js/layout.js?v=20"></script>
+<script src="js/search.js?v=20"></script>
+<script src="js/map.js?v=20"></script>
 <script>
 document.addEventListener('darek:ready', ()=>{
   const root = document.getElementById('detail');
@@ -33,10 +33,13 @@ document.addEventListener('darek:ready', ()=>{
   if(l.mode==='vente'||l.mode==='location'){
     feats.push([t('f.year'), l.year||'—'],[t('f.furnished'),yn(l.furnished)],[t('f.parking'),yn(l.parking)],[t('f.heating'),tv(l.heating)],[t('f.elevator'),yn(l.elevator)],[t('f.condition'),tv(l.condition)],[t('f.negotiable'),yn(l.negotiable)],[t('f.access'),yn(l.accessible)]);
     if(l.duration) feats.push([t('f.duration'), tv(l.duration)]);
+    const fl = l.floor==null ? '—' : (l.floor===0 ? tv('Rez-de-chaussée') : l.floor);
+    feats.push([t('f.floor'), fl],[t('f.view'),yn(l.seaView)],[t('f.garden'),yn(l.garden)],[t('f.terrace'),yn(l.terrace)],[t('f.ac'),yn(l.aircon)],[t('f.garage'),yn(l.garage)],[t('f.pool'),yn(l.pool)]);
+    if(l.mode==='vente') feats.push([t('f.papers'), tv(l.papers)||'—']);
   } else if(l.mode==='colocation'){
-    feats.push([t('f.roommates'), l.roommates],[t('f.bathrooms').replace(/ \(.*\)/,''), l.bathrooms],[t('f.common'),yn(l.commonRoom)],[t('f.furnished'),yn(l.furnished)],[t('f.parking'),yn(l.parking)],[t('f.elevator'),yn(l.elevator)],[t('f.access'),yn(l.accessible)],[t('f.duration'),tv(l.duration)]);
+    feats.push([t('f.roommates'), l.roommates],[t('f.bathrooms').replace(/ \(.*\)/,''), l.bathrooms],[t('f.common'),yn(l.commonRoom)],[t('f.furnished'),yn(l.furnished)],[t('f.parking'),yn(l.parking)],[t('f.elevator'),yn(l.elevator)],[t('f.access'),yn(l.accessible)],[t('f.duration'),tv(l.duration)],[t('f.gender'),tv(l.gender)||'—'],[t('f.ac'),yn(l.aircon)],[t('f.smoker'),yn(l.smokers)],[t('f.pets'),yn(l.pets)]);
   } else {
-    feats.push([t('f.guests'), l.guests],[t('f.furnished'),yn(l.furnished)],[t('f.parking'),yn(l.parking)],[t('f.elevator'),yn(l.elevator)],[t('f.access'),yn(l.accessible)],[t('f.internet'),yn(l.internet)],[t('f.kitchen'),yn(l.kitchen)]);
+    feats.push([t('f.guests'), l.guests],[t('f.furnished'),yn(l.furnished)],[t('f.parking'),yn(l.parking)],[t('f.elevator'),yn(l.elevator)],[t('f.access'),yn(l.accessible)],[t('f.internet'),yn(l.internet)],[t('f.kitchen'),yn(l.kitchen)],[t('f.view'),yn(l.seaView)],[t('f.pool'),yn(l.pool)],[t('f.ac'),yn(l.aircon)],[t('f.family'),yn(l.familyOnly)]);
   }
   const k4 = l.mode==='vacances'
     ? [[l.rooms||'—',t('d.rooms')],[l.surface+' m²',t('d.surface')],[l.guests,t('f.guests')],[l.internet?'✓':'—',t('f.internet')]]

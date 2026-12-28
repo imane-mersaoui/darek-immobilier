@@ -19,8 +19,14 @@ const TYPES = {
   colocation:['Appartement','Villa','Chambre'],
   vacances:['Appartement','Villa','Studio','Bungalow','Chalet']
 };
-const DUREES = ['Courte durée (1 à 6 mois)','6 à 12 mois','1 an et plus'];
-const CHAUFFAGES = ['Gaz de ville','Chauffage central','Électrique','Climatiseur réversible','Aucun'];
+// « Autre » est proposé en dernier choix dans les listes
+Object.keys(TYPES).forEach(m=>TYPES[m].push('Autre'));
+const DUREES = ['Courte durée (1 à 6 mois)','6 à 12 mois','1 an et plus','Autre'];
+const CHAUFFAGES = ['Gaz de ville','Chauffage central','Électrique','Climatiseur réversible','Aucun','Autre'];
+const PAPIERS = ['Acte notarié','Livret foncier','Acte + livret foncier','Décision','Autre'];
+const ETAGES = ['Rez-de-chaussée','1er au 3e','4e au 7e','8e et plus'];
+const GENRES = ['Hommes','Femmes','Mixte'];
+const COASTAL = ['Alger','Oran','Annaba','Tipaza','Béjaïa','Jijel','Boumerdès','Mostaganem','Skikda'];
 const ETATS = ['Neuf','Très bon état','Bon état','À rafraîchir','À rénover'];
 
 /* Coordonnées (centre) des wilayas et des communes — pour la carte */
@@ -98,6 +104,13 @@ function buildListings(){
       heating:b.heat, elevator:b.lift, condition:b.cond, negotiable:b.nego, accessible:b.pmr,
       duration:b.dur||null, roommates:b.coloc||null, bathrooms:b.bath||(b.r>3?2:1), commonRoom:b.common??null,
       guests:b.guests||null, internet:b.wifi??(b.m!=='vente'), kitchen:b.kitchen??true, booked,
+      // critères supplémentaires (valeurs de démonstration)
+      floor: ['Villa','Niveau de villa','Terrain','Bungalow','Chalet'].includes(b.t) ? 0 : (i*3)%10,
+      papers: b.m==='vente' ? PAPIERS[i%4] : null,
+      seaView: COASTAL.includes(b.c) && i%3===0, garden: ['Villa','Niveau de villa','Bungalow','Chalet'].includes(b.t),
+      terrace: i%2===0, aircon: i%3!==1, garage: b.park && ['Villa','Niveau de villa','Duplex'].includes(b.t),
+      pool: b.t==='Villa' && i%3!==1, gender: b.m==='colocation' ? GENRES[i%3] : null,
+      smokers: i%2===1, pets: i%3===0, familyOnly: b.m==='vacances' && i%2===0,
       images:b.img.map(k=>IMG[k]), description:DESC[b.m],
       owner:{name:o.name,since:o.since,phone:'0'+(5+i%3)+' '+(20+i)+' '+(31+i)+' '+(42+i)+' '+(10+i)},
       posted:posted.toISOString().slice(0,10)

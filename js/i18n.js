@@ -3,6 +3,10 @@
    ========================================================== */
 const I18N = {
 fr:{
+ 'f.floor':'Étage','f.papers':'Papiers','f.gender':'Colocation','f.view':'Vue mer','f.garden':'Jardin','f.terrace':'Terrasse ou balcon','f.ac':'Climatisation','f.garage':'Garage','f.pool':'Piscine','f.smoker':'Fumeurs acceptés','f.pets':'Animaux acceptés','f.family':'Familles uniquement',
+ 'nav.estimate':'Estimer un bien',
+ 'est.title':'Estimer le prix d\'un bien','est.sub':'Décrivez le bien : vous obtenez une fourchette de prix, le prix au m² et les annonces comparables.',
+ 'est.mode':'Je veux connaître','est.sale':'le prix de vente','est.rent':'le loyer mensuel','est.go':'Estimer','est.result':'Estimation','est.range':'Fourchette','est.m2':'Prix au m²','est.conf':'Fiabilité','est.high':'bonne','est.mid':'moyenne','est.low':'faible','est.factors':'Ce qui fait varier le prix','est.base':'Prix de référence du secteur','est.comps':'Annonces comparables','est.nocomps':'Aucune annonce comparable pour le moment dans ce secteur.','est.publish':'Publier à ce prix','est.empty':'Remplissez le formulaire puis cliquez sur « Estimer ».','est.demo':'Estimation indicative. Les prix de référence de cette maquette sont des valeurs de démonstration ; en production, ils viendront d\'un modèle entraîné sur les annonces et les ventes réelles.','est.age':'Année de construction','est.need':'Indiquez au moins la wilaya, le type de bien et la surface.',
  'hs.ph':'Rechercher : ville, quartier, type de bien…','res.for':'résultat(s) pour','res.all':'Tous','hs.what':'Que cherchez-vous ?','hs.where':'Où ?',
  'map.title':'Rechercher sur la carte','map.sub':'Cliquez sur une wilaya pour afficher tous ses biens, puis zoomez pour voir chaque annonce.',
  'map.list':'Liste','map.split':'Liste + carte','map.map':'Carte','map.moving':'Rechercher quand je déplace la carte','map.see':'Voir l\'annonce',
@@ -58,6 +62,11 @@ fr:{
  'misc.saved':'Ajouté aux favoris','misc.unsaved':'Retiré des favoris','misc.welcome':'Bienvenue',
 },
 ar:{
+ 'f.floor':'الطابق','f.papers':'الوثائق','f.gender':'الكراء المشترك','f.view':'إطلالة على البحر','f.garden':'حديقة','f.terrace':'شرفة','f.ac':'مكيف','f.garage':'مرآب','f.pool':'مسبح','f.smoker':'يُسمح بالتدخين','f.pets':'يُسمح بالحيوانات','f.family':'للعائلات فقط',
+ 'nav.estimate':'تقدير عقار',
+ 'est.title':'تقدير سعر عقار','est.sub':'صف العقار لتحصل على مجال السعر وسعر المتر المربع والإعلانات المشابهة.',
+ 'est.mode':'أريد معرفة','est.sale':'سعر البيع','est.rent':'الإيجار الشهري','est.go':'تقدير','est.result':'التقدير','est.range':'المجال','est.m2':'سعر المتر المربع','est.conf':'الموثوقية','est.high':'جيدة','est.mid':'متوسطة','est.low':'ضعيفة','est.factors':'ما يغير السعر','est.base':'السعر المرجعي للمنطقة','est.comps':'إعلانات مشابهة','est.nocomps':'لا توجد إعلانات مشابهة حالياً في هذه المنطقة.','est.publish':'انشر بهذا السعر','est.empty':'املأ الاستمارة ثم انقر على «تقدير».','est.demo':'تقدير تقريبي. الأسعار المرجعية في هذا النموذج قيم تجريبية.','est.age':'سنة البناء','est.need':'حدد على الأقل الولاية ونوع العقار والمساحة.',
+ 'v.Autre':'أخرى','v.Acte notarié':'عقد موثق','v.Livret foncier':'دفتر عقاري','v.Acte + livret foncier':'عقد + دفتر عقاري','v.Décision':'مقرر','v.Rez-de-chaussée':'الطابق الأرضي','v.1er au 3e':'من 1 إلى 3','v.4e au 7e':'من 4 إلى 7','v.8e et plus':'8 فأكثر','v.Hommes':'رجال','v.Femmes':'نساء','v.Mixte':'مختلط',
  'hs.ph':'ابحث: مدينة، حي، نوع العقار…','res.for':'نتيجة لـ','res.all':'الكل','hs.what':'عن ماذا تبحث؟','hs.where':'أين؟',
  'map.title':'البحث على الخريطة','map.sub':'انقر على ولاية لعرض كل عقاراتها، ثم قرّب لرؤية كل إعلان.',
  'map.list':'قائمة','map.split':'قائمة + خريطة','map.map':'خريطة','map.moving':'البحث عند تحريك الخريطة','map.see':'عرض الإعلان',
@@ -117,6 +126,11 @@ ar:{
  'v.Neuf':'جديد','v.Très bon état':'حالة ممتازة','v.Bon état':'حالة جيدة','v.À rafraîchir':'يحتاج تجديداً خفيفاً','v.À rénover':'يحتاج ترميماً'
 },
 en:{
+ 'f.floor':'Floor','f.papers':'Title deeds','f.gender':'Flatshare for','f.view':'Sea view','f.garden':'Garden','f.terrace':'Terrace or balcony','f.ac':'Air conditioning','f.garage':'Garage','f.pool':'Pool','f.smoker':'Smokers allowed','f.pets':'Pets allowed','f.family':'Families only',
+ 'nav.estimate':'Value a property',
+ 'est.title':'Estimate a property price','est.sub':'Describe the property to get a price range, the price per m² and comparable listings.',
+ 'est.mode':'I want to know','est.sale':'the sale price','est.rent':'the monthly rent','est.go':'Estimate','est.result':'Estimate','est.range':'Range','est.m2':'Price per m²','est.conf':'Reliability','est.high':'good','est.mid':'medium','est.low':'low','est.factors':'What changes the price','est.base':'Area reference price','est.comps':'Comparable listings','est.nocomps':'No comparable listings in this area yet.','est.publish':'List at this price','est.empty':'Fill in the form, then click "Estimate".','est.demo':'Indicative estimate. Reference prices in this mockup are demo values.','est.age':'Year built','est.need':'Enter at least the province, property type and area.',
+ 'v.Autre':'Other','v.Acte notarié':'Notarial deed','v.Livret foncier':'Land register booklet','v.Acte + livret foncier':'Deed + land booklet','v.Décision':'Allocation decision','v.Rez-de-chaussée':'Ground floor','v.1er au 3e':'1st to 3rd','v.4e au 7e':'4th to 7th','v.8e et plus':'8th and above','v.Hommes':'Men','v.Femmes':'Women','v.Mixte':'Mixed',
  'hs.ph':'Search: town, district, property type…','res.for':'result(s) for','res.all':'All','hs.what':'What are you looking for?','hs.where':'Where?',
  'map.title':'Search on the map','map.sub':'Click a province to show all its properties, then zoom in to see each listing.',
  'map.list':'List','map.split':'List + map','map.map':'Map','map.moving':'Search as I move the map','map.see':'View listing',

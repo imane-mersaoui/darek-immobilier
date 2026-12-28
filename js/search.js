@@ -11,14 +11,15 @@ const VISUAL = {
   vacances:['loc','type','rooms','priceNight']
 };
 const MORE = {
-  vente:['surface','year','furn','park','heat','lift','cond','nego','pmr'],
-  location:['surface','year','furn','park','heat','lift','cond','nego','pmr'],
-  colocation:['coloc','sdb','common','furn','surface','park','lift','pmr'],
-  vacances:['dates','guests','furn','park','lift','pmr','wifi','kitchen']
+  vente:['surface','year','floor','papers','cond','heat','furn','park','garage','lift','view','garden','terrace','ac','pool','nego','pmr'],
+  location:['surface','year','floor','cond','heat','furn','park','garage','lift','view','garden','terrace','ac','pool','nego','pmr'],
+  colocation:['coloc','gender','sdb','common','furn','surface','floor','park','lift','ac','smoker','pets','pmr'],
+  vacances:['dates','guests','furn','park','lift','pmr','wifi','kitchen','view','pool','ac','family']
 };
-const TRI = {furn:'f.furnished',park:'f.parking',lift:'f.elevator',nego:'f.negotiable',pmr:'f.access',common:'f.common',wifi:'f.internet',kitchen:'f.kitchen'};
+const TRI = {furn:'f.furnished',park:'f.parking',lift:'f.elevator',nego:'f.negotiable',pmr:'f.access',common:'f.common',wifi:'f.internet',kitchen:'f.kitchen',
+  view:'f.view',garden:'f.garden',terrace:'f.terrace',ac:'f.ac',garage:'f.garage',pool:'f.pool',smoker:'f.smoker',pets:'f.pets',family:'f.family'};
 const PRESETS = {vente:[10e6,20e6,40e6,80e6],location:[30000,50000,100000,200000],colocation:[10000,15000,20000,30000],vacances:[5000,10000,20000,40000]};
-const KEYS = ['q','mode','loc','type','rooms','dur','pmin','pmax','smin','smax','year','furn','park','heat','lift','cond','nego','pmr','coloc','sdb','common','arr','dep','guests','wifi','kitchen'];
+const KEYS = ['q','mode','loc','type','rooms','dur','pmin','pmax','smin','smax','year','furn','park','heat','lift','cond','nego','pmr','coloc','sdb','common','arr','dep','guests','wifi','kitchen','floor','papers','gender','view','garden','terrace','ac','garage','pool','smoker','pets','family'];
 
 function stateFromURL(){
   const p = new URLSearchParams(location.search), s = {};
@@ -62,7 +63,14 @@ function filterListings(s){
     if(more.includes('coloc') && s.coloc && l.roommates > +s.coloc) return false;
     if(more.includes('sdb') && s.sdb && l.bathrooms < +s.sdb) return false;
     if(more.includes('guests') && s.guests && l.guests < s.guests) return false;
-    const map = {furn:'furnished',park:'parking',lift:'elevator',nego:'negotiable',pmr:'accessible',common:'commonRoom',wifi:'internet',kitchen:'kitchen'};
+    if(more.includes('floor') && s.floor){
+      const fl = l.floor ?? 0, r = {'Rez-de-chaussée':[0,0],'1er au 3e':[1,3],'4e au 7e':[4,7],'8e et plus':[8,99]}[s.floor];
+      if(r && (fl<r[0] || fl>r[1])) return false;
+    }
+    if(more.includes('papers') && s.papers && l.papers!==s.papers) return false;
+    if(more.includes('gender') && s.gender && l.gender!==s.gender) return false;
+    const map = {furn:'furnished',park:'parking',lift:'elevator',nego:'negotiable',pmr:'accessible',common:'commonRoom',wifi:'internet',kitchen:'kitchen',
+      view:'seaView',garden:'garden',terrace:'terrace',ac:'aircon',garage:'garage',pool:'pool',smoker:'smokers',pets:'pets',family:'familyOnly'};
     for(const k in map){ if(more.includes(k) && !triOK(s[k], l[map[k]])) return false; }
     if(more.includes('dates') && s.arr && s.dep){
       if(l.booked.some(d=> d>=s.arr && d<s.dep)) return false;
@@ -147,6 +155,9 @@ function SearchBox(container, opts={}){
       case 'year': return `<div class="mf">${L('f.year')}<select data-k="year"><option value="">${t('f.any')}</option>${[1970,1990,2000,2010,2015,2020].map(y=>`<option value="${y}" ${s.year==y?'selected':''}>${t('f.yearAfter')} ${y}</option>`).join('')}</select></div>`;
       case 'heat': return `<div class="mf">${L('f.heating')}${sel('heat',CHAUFFAGES)}</div>`;
       case 'cond': return `<div class="mf">${L('f.condition')}${sel('cond',ETATS)}</div>`;
+      case 'floor': return `<div class="mf">${L('f.floor')}${sel('floor',ETAGES)}</div>`;
+      case 'papers': return `<div class="mf">${L('f.papers')}${sel('papers',PAPIERS)}</div>`;
+      case 'gender': return `<div class="mf">${L('f.gender')}${sel('gender',GENRES)}</div>`;
       case 'coloc': return `<div class="mf">${L('f.roommates')}<select data-k="coloc"><option value="">${t('f.any')}</option>${[2,3,4,5].map(n=>`<option value="${n}" ${s.coloc==n?'selected':''}>${t('f.maxRoommates')} ${n}${n===5?'+':''}</option>`).join('')}</select></div>`;
       case 'sdb': return `<div class="mf">${L('f.bathrooms')}<div class="chips">${['','1','2','3'].map(v=>`<button type="button" class="chip ${(s.sdb||'')===v?'on':''}" data-sdb="${v}">${v?v+'+':t('f.any')}</button>`).join('')}</div></div>`;
       case 'guests': return `<div class="mf">${L('f.guests')}<div class="stepper"><button type="button" data-guest="-1">−</button><span id="guestVal">${s.guests||0}</span><button type="button" data-guest="1">+</button></div></div>`;

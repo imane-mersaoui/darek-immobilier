@@ -4,8 +4,8 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Publier une annonce — Darek</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="css/style.css?v=18">
-<link rel="stylesheet" href="css/v2.css?v=19">
+<link rel="stylesheet" href="css/style.css?v=20">
+<link rel="stylesheet" href="css/v2.css?v=20">
 </head>
 <body class="dk-page">
 <div id="site-header"></div>
@@ -19,16 +19,17 @@
 <div id="site-footer"></div>
 
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="js/data.js?v=18"></script>
-<script src="js/i18n.js?v=18"></script>
-<script src="js/layout.js?v=18"></script>
-<script src="js/map.js?v=18"></script>
+<script src="js/data.js?v=20"></script>
+<script src="js/i18n.js?v=20"></script>
+<script src="js/layout.js?v=20"></script>
+<script src="js/map.js?v=20"></script>
 <script>
 document.addEventListener('darek:ready', ()=>{
   const u = currentUser();
   const d = {mode:'', type:'', title:'', city:'', district:'', rooms:'', surface:'', price:'', description:'',
              year:'', furnished:'', parking:'', heating:'', elevator:'', condition:'', negotiable:'', accessible:'', duration:'',
              roommates:'', bathrooms:'', commonRoom:'', guests:'', internet:'', kitchen:'',
+             floorSel:'', papers:'', gender:'', seaView:'', garden:'', terrace:'', aircon:'', garage:'', pool:'', smokers:'', pets:'', familyOnly:'',
              lat:null, lng:null, photos:[], name:u?.name||'', phone:u?.phone||'', email:u?.email||'', accept:false};
   let step = 1;
   const steps = ['p.s1','p.s2','p.s3','p.s4','p.s5'];
@@ -46,13 +47,16 @@ document.addEventListener('darek:ready', ()=>{
     if(m==='vente'||m==='location'){
       out.push(row(t('f.year'), inp('year','number','2015')), row(t('f.heating'), select('heating',CHAUFFAGES)), row(t('f.condition'), select('condition',ETATS)));
       if(m==='location') out.push(row(t('f.duration'), select('duration',DUREES)));
-      ['furnished:f.furnished','parking:f.parking','elevator:f.elevator','negotiable:f.negotiable','accessible:f.access'].forEach(x=>{const [k,l]=x.split(':'); out.push(row(t(l), yesno(k)));});
+      out.push(row(t('f.floor'), select('floorSel',ETAGES)));
+      if(m==='vente') out.push(row(t('f.papers'), select('papers',PAPIERS)));
+      ['furnished:f.furnished','parking:f.parking','garage:f.garage','elevator:f.elevator','seaView:f.view','garden:f.garden','terrace:f.terrace','aircon:f.ac','pool:f.pool','negotiable:f.negotiable','accessible:f.access'].forEach(x=>{const [k,l]=x.split(':'); out.push(row(t(l), yesno(k)));});
     } else if(m==='colocation'){
       out.push(row(t('f.roommates'), inp('roommates','number','3')), row(t('f.bathrooms').replace(/ \(.*\)/,''), inp('bathrooms','number','1')), row(t('f.duration'), select('duration',DUREES)));
-      ['commonRoom:f.common','furnished:f.furnished','parking:f.parking','elevator:f.elevator','accessible:f.access'].forEach(x=>{const [k,l]=x.split(':'); out.push(row(t(l), yesno(k)));});
+      out.push(row(t('f.gender'), select('gender',GENRES)));
+      ['commonRoom:f.common','furnished:f.furnished','parking:f.parking','elevator:f.elevator','aircon:f.ac','smokers:f.smoker','pets:f.pets','accessible:f.access'].forEach(x=>{const [k,l]=x.split(':'); out.push(row(t(l), yesno(k)));});
     } else {
       out.push(row(t('f.guests'), inp('guests','number','4')));
-      ['furnished:f.furnished','parking:f.parking','elevator:f.elevator','accessible:f.access','internet:f.internet','kitchen:f.kitchen'].forEach(x=>{const [k,l]=x.split(':'); out.push(row(t(l), yesno(k)));});
+      ['furnished:f.furnished','parking:f.parking','elevator:f.elevator','accessible:f.access','internet:f.internet','kitchen:f.kitchen','seaView:f.view','pool:f.pool','aircon:f.ac','familyOnly:f.family'].forEach(x=>{const [k,l]=x.split(':'); out.push(row(t(l), yesno(k)));});
     }
     return out.join('');
   }
@@ -146,6 +150,8 @@ document.addEventListener('darek:ready', ()=>{
         furnished:b(d.furnished), parking:b(d.parking), heating:d.heating||'Aucun', elevator:b(d.elevator), condition:d.condition||'Bon état',
         negotiable:b(d.negotiable), accessible:b(d.accessible), duration:d.duration||null, roommates:+d.roommates||null, bathrooms:+d.bathrooms||1,
         commonRoom:b(d.commonRoom), guests:+d.guests||null, internet:b(d.internet), kitchen:b(d.kitchen), booked:[],
+        floor: d.floorSel ? ({'Rez-de-chaussée':0,'1er au 3e':2,'4e au 7e':5,'8e et plus':9}[d.floorSel]) : null, papers:d.papers||null, gender:d.gender||null,
+        seaView:b(d.seaView), garden:b(d.garden), terrace:b(d.terrace), aircon:b(d.aircon), garage:b(d.garage), pool:b(d.pool), smokers:b(d.smokers), pets:b(d.pets), familyOnly:b(d.familyOnly),
         images:d.photos.length?d.photos:[IMG.apt1], description:d.description||DESC[d.mode],
         owner:{name:d.name.trim(), since:new Date().getFullYear(), phone:d.phone}, posted:new Date().toISOString().slice(0,10)};
       const mine = store.get('darek_listings', []);

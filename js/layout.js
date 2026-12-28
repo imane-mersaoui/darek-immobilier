@@ -81,6 +81,7 @@ function renderHeader(){
     <nav class="main-nav" id="mainNav">
       ${a('a-propos.html','nav.about',page==='a-propos.html')}
       ${a('comment-ca-marche.html','nav.how',page==='comment-ca-marche.html')}
+      ${a('estimation.html','nav.estimate',page==='estimation.html')}
     </nav>
     <form class="hsearch" id="hsearch" action="annonces.html" role="search">
       <input id="hsInput" name="q" type="search" autocomplete="off" placeholder="${t('hs.ph')}" aria-label="${t('f.search')}">
@@ -126,7 +127,7 @@ function renderFooter(){
         <div class="socials"><a href="#">${ICON.fb}</a><a href="#">${ICON.ig}</a><a href="#">${ICON.li}</a></div></div>
       <div><h4 data-i18n="foot.nav"></h4>
         <a href="publier.html" data-i18n="nav.publish"></a><a href="a-propos.html" data-i18n="nav.about"></a>
-        <a href="comment-ca-marche.html" data-i18n="nav.how"></a><a href="comment-ca-marche.html#faq" data-i18n="foot.faq"></a><a href="connexion.html" data-i18n="nav.login"></a></div>
+        <a href="comment-ca-marche.html" data-i18n="nav.how"></a><a href="comment-ca-marche.html#faq" data-i18n="foot.faq"></a><a href="estimation.html" data-i18n="nav.estimate"></a><a href="connexion.html" data-i18n="nav.login"></a></div>
       <div><h4 data-i18n="foot.search"></h4>
         ${['vente','location','colocation','vacances'].map(m=>`<a href="annonces.html?mode=${m}" data-i18n="nav.${m}"></a>`).join('')}</div>
       <div><h4 data-i18n="foot.contact"></h4>
