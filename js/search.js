@@ -219,6 +219,8 @@ function SearchBox(container, opts={}){
   container.addEventListener('click', e=>{
     const tgt = e.target;
     const tab = tgt.closest('[data-mode]');
+    // sur l'accueil, un clic sur Vente / Location / … ouvre directement la liste filtrée
+    if(tab && opts.tabNavigate){ location.href = 'annonces.html?mode=' + tab.dataset.mode + (s.loc ? '&loc=' + encodeURIComponent(s.loc) : ''); return; }
     if(tab){ const keep = s.loc; Object.keys(s).forEach(k=>s[k]= k==='rooms'?[]:k==='guests'?0:''); s.mode=tab.dataset.mode; s.loc=keep; rerenderKeep(); if(opts.onSearch) go(); return; }
     if(tgt.closest('[data-more]')){ moreOpen=!moreOpen; rerenderKeep(); return; }
     if(tgt.closest('[data-go]')){ go(); return; }
