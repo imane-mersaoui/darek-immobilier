@@ -6,15 +6,15 @@ const MODES = ['vente','location','colocation','vacances'];
 
 const VISUAL = {
   vente:['loc','type','rooms','price'],
-  location:['loc','type','rooms','duration','price'],
+  location:['loc','type','rooms','duration','when','price'],
   colocation:['loc','type','rooms','duration','price'],
-  vacances:['loc','type','rooms','priceNight']
+  vacances:['loc','type','when','rooms','priceNight']
 };
 const MORE = {
   vente:['surface','year','floor','papers','cond','heat','furn','park','garage','lift','view','garden','terrace','ac','pool','nego','pmr'],
   location:['surface','year','floor','cond','heat','furn','park','garage','lift','view','garden','terrace','ac','pool','nego','pmr'],
   colocation:['coloc','gender','sdb','common','furn','surface','floor','park','lift','ac','smoker','pets','pmr'],
-  vacances:['dates','guests','furn','park','lift','pmr','wifi','kitchen','view','pool','ac','family']
+  vacances:['guests','furn','park','lift','pmr','wifi','kitchen','view','pool','ac','family']
 };
 const TRI = {furn:'f.furnished',park:'f.parking',lift:'f.elevator',nego:'f.negotiable',pmr:'f.access',common:'f.common',wifi:'f.internet',kitchen:'f.kitchen',
   view:'f.view',garden:'f.garden',terrace:'f.terrace',ac:'f.ac',garage:'f.garage',pool:'f.pool',smoker:'f.smoker',pets:'f.pets',family:'f.family'};
@@ -45,6 +45,8 @@ function matchQuery(l, query){
   const hay = norm([l.title,l.type,tv(l.type),l.city,l.district,l.description,t('mode.'+l.mode),l.mode,l.rooms?('f'+l.rooms):''].join(' '));
   return norm(query).split(/\s+/).filter(Boolean).every(w=>hay.includes(w));
 }
+// location : deux tranches de durée, avec les anciennes valeurs regroupées
+const durLoc = d => d==='Autre' ? 'Autre' : (d==='1 an et plus' || d==='Plus de 12 mois') ? 'Plus de 12 mois' : '1 à 12 mois';
 function filterListings(s){
   return LISTINGS.filter(l=>{
     if(s.mode!=='all' && l.mode!==s.mode) return false;
@@ -52,7 +54,7 @@ function filterListings(s){
     if(s.loc && !norm(l.city+' '+l.district).includes(norm(s.loc))) return false;
     if(s.type && l.type!==s.type) return false;
     if(s.rooms.length && !s.rooms.some(r=> r==='5' ? l.rooms>=5 : l.rooms===+r)) return false;
-    if(s.dur && l.duration && l.duration!==s.dur) return false;
+    if(s.dur && l.duration && (s.mode==='location' ? durLoc(l.duration) : l.duration)!==s.dur) return false;
     if(s.pmin && l.price < +s.pmin) return false;
     if(s.pmax && l.price > +s.pmax) return false;
     const more = MORE[s.mode] || [];
@@ -122,13 +124,25 @@ function SearchBox(container, opts={}){
   const s = opts.state || stateFromURL();
   let moreOpen = !!opts.moreOpen, calOffset = 0;
 
-  const seg = (k)=>`<div class="seg" data-seg="${k}">${[['',t('f.any')],['1',t('f.yes')],['0',t('f.no')]].map(([v,l])=>`<button type="button" data-v="${v}" class="${(s[k]||'')===v?'on':''}">${l}</button>`).join('')}</div>`;
+  const seg = (k)=>`<select data-k="${k}">${[['',t('f.any')],['1',t('f.yes')],['0',t('f.no')]].map(([v,l])=>`<option value="${v}" ${(s[k]||'')===v?'selected':''}>${l}</option>`).join('')}</select>`;
   const sel = (k, list, anyKey='f.any') => `<select data-k="${k}"><option value="">${t(anyKey)}</option>${list.map(v=>`<option value="${v}" ${s[k]==v?'selected':''}>${tv(v)}</option>`).join('')}</select>`;
 
   function priceSummary(){
     if(!s.pmin && !s.pmax) return `<span class="val placeholder">${t('f.any')}</span>`;
     const a = s.pmin?shortPrice(s.pmin):'0', b = s.pmax?shortPrice(s.pmax):'∞';
     return `<span class="val">${a} – ${b} DA</span>`;
+  }
+  function datesSummary(){
+    if(!s.arr) return `<span class="val placeholder">${t('f.addDates')}</span>`;
+    return `<span class="val">${fmtDate(s.arr)}${s.dep?' → '+fmtDate(s.dep):''}</span>`;
+  }
+  function refreshDates(){
+    const v = container.querySelector('[data-pop="dates"] .val'); if(v) v.outerHTML = datesSummary();
+    // en location, la durée se déduit des dates choisies
+    if(s.mode==='location' && s.arr && s.dep){
+      s.dur = nightsBetween(s.arr, s.dep) <= 366 ? '1 à 12 mois' : 'Plus de 12 mois';
+      const d = container.querySelector('select[data-k="dur"]'); if(d) d.value = s.dur;
+    }
   }
   function roomsSummary(){
     if(!s.rooms.length) return `<span class="val placeholder">${t('f.roomsAny')}</span>`;
@@ -139,7 +153,10 @@ function SearchBox(container, opts={}){
     switch(f){
       case 'loc': return `<div class="sfield loc"><label data-i18n="f.loc">${t('f.loc')}</label><input data-k="loc" list="dl-loc" value="${s.loc}" placeholder="${t('f.locPh')}" autocomplete="off"></div>`;
       case 'type': return `<div class="sfield"><label>${t('f.type')}</label>${sel('type',TYPES[s.mode],'f.all')}</div>`;
-      case 'duration': return `<div class="sfield"><label>${t('f.duration')}</label>${sel('dur',DUREES)}</div>`;
+      case 'duration': return `<div class="sfield"><label>${t('f.duration')}</label>${sel('dur', s.mode==='location' ? DUREES_LOC : DUREES)}</div>`;
+      case 'when': return `<div class="sfield" data-pop="dates"><span class="lbl">${t(s.mode==='location'?'f.moveDates':'f.dates')}</span>${datesSummary()}
+        <div class="popover pop-cal" data-popover="dates"><div id="calBox">${calendarHTML(s,calOffset)}</div>
+        <div class="cal-foot"><button type="button" class="link-btn" data-clear-dates>${t('f.clearDates')}</button><button type="button" class="btn btn-navy" data-close-pop>${t('f.apply')}</button></div></div></div>`;
       case 'rooms': return `<div class="sfield" data-pop="rooms"><span class="lbl">${t('f.rooms')}</span>${roomsSummary()}
         <div class="popover" data-popover="rooms"><h4>${t('f.rooms')}</h4><div class="chips">${['1','2','3','4','5'].map(r=>`<button type="button" class="chip ${s.rooms.includes(r)?'on':''}" data-room="${r}">${r==='5'?'5+':r}</button>`).join('')}</div></div></div>`;
       case 'price': case 'priceNight': return `<div class="sfield" data-pop="price"><span class="lbl">${t(f==='price'?'f.price':'f.priceNight')}</span>${priceSummary()}
@@ -168,7 +185,6 @@ function SearchBox(container, opts={}){
   function moreCount(){
     return MORE[s.mode].reduce((n,f)=>{
       if(f==='surface') return n + (s.smin||s.smax?1:0);
-      if(f==='dates') return n + (s.arr?1:0);
       if(f==='guests') return n + (s.guests?1:0);
       if(f==='cond') return n + (s.cond?1:0);
       if(f==='heat') return n + (s.heat?1:0);
@@ -220,7 +236,9 @@ function SearchBox(container, opts={}){
     const cal = tgt.closest('[data-cal]');
     if(cal){ calOffset=Math.max(0,calOffset+(+cal.dataset.cal)); container.querySelector('#calBox').innerHTML=calendarHTML(s,calOffset); return; }
     const day = tgt.closest('[data-day]');
-    if(day && !day.classList.contains('past')){ pickDay(s,day.dataset.day); container.querySelector('#calBox').innerHTML=calendarHTML(s,calOffset); updateCount(); return; }
+    if(day && !day.classList.contains('past')){ pickDay(s,day.dataset.day); container.querySelector('#calBox').innerHTML=calendarHTML(s,calOffset); refreshDates(); updateCount(); return; }
+    if(tgt.closest('[data-clear-dates]')){ s.arr=''; s.dep=''; container.querySelector('#calBox').innerHTML=calendarHTML(s,calOffset); refreshDates(); return; }
+    if(tgt.closest('[data-close-pop]')){ tgt.closest('.popover').classList.remove('open'); return; }
     // popovers
     if(tgt.closest('.popover')) return;
     const pf = tgt.closest('[data-pop]');
@@ -234,7 +252,8 @@ function SearchBox(container, opts={}){
     updateCount();
   });
   container.addEventListener('keydown', e=>{ if(e.key==='Enter' && e.target.matches('input')){ e.preventDefault(); go(); } });
-  document.addEventListener('click', e=>{ if(!container.contains(e.target)) container.querySelectorAll('.popover').forEach(p=>p.classList.remove('open')); });
+  // e.target peut avoir été retiré de la page (jour du calendrier redessiné) : on ne ferme alors rien
+  document.addEventListener('click', e=>{ if(e.target.isConnected && !container.contains(e.target)) container.querySelectorAll('.popover').forEach(p=>p.classList.remove('open')); });
 
   function updateCount(){
     const b = container.querySelector('[data-more]'); if(!b) return;

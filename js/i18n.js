@@ -3,6 +3,7 @@
    ========================================================== */
 const I18N = {
 fr:{
+ 'f.moveDates':'Dates du bail','f.clearDates':'Effacer les dates',
  'cmp.title':'Comparer les prix entre les endroits','cmp.sub':'Choisissez jusqu\'à 4 wilayas ou communes et comparez le prix au m².','cmp.place':'Endroit','cmp.add':'Ajouter un endroit','cmp.remove':'Retirer','cmp.whole':'toute la wilaya','cmp.for100':'Prix pour 100 m²','cmp.rent100':'Loyer pour 100 m²','cmp.vsavg':'Écart avec la moyenne','cmp.listings':'Annonces',
  'f.floor':'Étage','f.papers':'Papiers','f.gender':'Colocation','f.view':'Vue mer','f.garden':'Jardin','f.terrace':'Terrasse ou balcon','f.ac':'Climatisation','f.garage':'Garage','f.pool':'Piscine','f.smoker':'Fumeurs acceptés','f.pets':'Animaux acceptés','f.family':'Familles uniquement',
  'nav.estimate':'Estimer un bien',
@@ -63,6 +64,7 @@ fr:{
  'misc.saved':'Ajouté aux favoris','misc.unsaved':'Retiré des favoris','misc.welcome':'Bienvenue',
 },
 ar:{
+ 'f.moveDates':'مدة الكراء','f.clearDates':'مسح التواريخ','v.1 à 12 mois':'من 1 إلى 12 شهراً','v.Plus de 12 mois':'أكثر من 12 شهراً',
  'cmp.title':'مقارنة الأسعار بين المناطق','cmp.sub':'اختر حتى 4 ولايات أو بلديات وقارن سعر المتر المربع.','cmp.place':'المنطقة','cmp.add':'إضافة منطقة','cmp.remove':'حذف','cmp.whole':'كل الولاية','cmp.for100':'السعر لـ 100 م²','cmp.rent100':'الإيجار لـ 100 م²','cmp.vsavg':'الفرق مع المعدل','cmp.listings':'إعلانات',
  'f.floor':'الطابق','f.papers':'الوثائق','f.gender':'الكراء المشترك','f.view':'إطلالة على البحر','f.garden':'حديقة','f.terrace':'شرفة','f.ac':'مكيف','f.garage':'مرآب','f.pool':'مسبح','f.smoker':'يُسمح بالتدخين','f.pets':'يُسمح بالحيوانات','f.family':'للعائلات فقط',
  'nav.estimate':'تقدير عقار',
@@ -128,6 +130,7 @@ ar:{
  'v.Neuf':'جديد','v.Très bon état':'حالة ممتازة','v.Bon état':'حالة جيدة','v.À rafraîchir':'يحتاج تجديداً خفيفاً','v.À rénover':'يحتاج ترميماً'
 },
 en:{
+ 'f.moveDates':'Lease dates','f.clearDates':'Clear dates','v.1 à 12 mois':'1 to 12 months','v.Plus de 12 mois':'Over 12 months',
  'cmp.title':'Compare prices between places','cmp.sub':'Pick up to 4 provinces or towns and compare the price per m².','cmp.place':'Place','cmp.add':'Add a place','cmp.remove':'Remove','cmp.whole':'whole province','cmp.for100':'Price for 100 m²','cmp.rent100':'Rent for 100 m²','cmp.vsavg':'Difference from average','cmp.listings':'Listings',
  'f.floor':'Floor','f.papers':'Title deeds','f.gender':'Flatshare for','f.view':'Sea view','f.garden':'Garden','f.terrace':'Terrace or balcony','f.ac':'Air conditioning','f.garage':'Garage','f.pool':'Pool','f.smoker':'Smokers allowed','f.pets':'Pets allowed','f.family':'Families only',
  'nav.estimate':'Value a property',

@@ -22,6 +22,7 @@ const TYPES = {
 // « Autre » est proposé en dernier choix dans les listes
 Object.keys(TYPES).forEach(m=>TYPES[m].push('Autre'));
 const DUREES = ['Courte durée (1 à 6 mois)','6 à 12 mois','1 an et plus','Autre'];
+const DUREES_LOC = ['1 à 12 mois','Plus de 12 mois','Autre'];
 const CHAUFFAGES = ['Gaz de ville','Chauffage central','Électrique','Climatiseur réversible','Aucun','Autre'];
 const PAPIERS = ['Acte notarié','Livret foncier','Acte + livret foncier','Décision','Autre'];
 const ETAGES = ['Rez-de-chaussée','1er au 3e','4e au 7e','8e et plus'];

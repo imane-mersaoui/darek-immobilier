@@ -469,3 +469,9 @@ html[dir="rtl"] .hero-slides::after{background:linear-gradient(270deg,rgba(18,38
   .thumbs div{animation:none}
 }
 .dk-mode:hover figure img.is-loaded{transform:scale(1.04)}
+
+/* calendrier dans la barre de recherche (location, vacances) */
+.popover.pop-cal{min-width:600px;padding:20px}
+.cal-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.mf select{appearance:auto}
+@media (max-width:900px){.popover.pop-cal{min-width:0;width:calc(100vw - 48px)}.pop-cal .cal-wrap{flex-direction:column}}
