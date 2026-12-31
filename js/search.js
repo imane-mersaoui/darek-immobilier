@@ -11,11 +11,10 @@ const VISUAL = {
   vacances:['loc','type','when','rooms','priceNight']
 };
 const MORE = {
-  // seulement les critères qui changent vraiment une décision ; le détail reste visible sur la fiche du bien
-  vente:['surface','papers','cond','floor','park','lift'],
-  location:['surface','furn','cond','floor','park','lift'],
-  colocation:['coloc','gender','furn','sdb'],
-  vacances:['guests','pool','view','ac','park']
+  vente:['surface','year','floor','papers','cond','heat','furn','park','garage','lift','view','garden','terrace','ac','pool','nego','pmr'],
+  location:['surface','year','floor','cond','heat','furn','park','garage','lift','view','garden','terrace','ac','pool','nego','pmr'],
+  colocation:['coloc','gender','sdb','common','furn','surface','floor','park','lift','ac','smoker','pets','pmr'],
+  vacances:['guests','furn','park','lift','pmr','wifi','kitchen','view','pool','ac','family']
 };
 const TRI = {furn:'f.furnished',park:'f.parking',lift:'f.elevator',nego:'f.negotiable',pmr:'f.access',common:'f.common',wifi:'f.internet',kitchen:'f.kitchen',
   view:'f.view',garden:'f.garden',terrace:'f.terrace',ac:'f.ac',garage:'f.garage',pool:'f.pool',smoker:'f.smoker',pets:'f.pets',family:'f.family'};
