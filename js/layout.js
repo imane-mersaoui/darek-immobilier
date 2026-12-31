@@ -88,8 +88,7 @@ function renderHeader(){
       <button class="hs-go" aria-label="${t('f.search')}">${ICON.search}</button>
     </form>
     <div class="header-actions">
-      ${u ? `<a class="user-link" href="connexion.html">${ICON.user}<span class="txt">${u.name.split(' ')[0]}</span></a>`
-          : `<a class="user-link" href="connexion.html">${ICON.user}<span class="txt" data-i18n="nav.login"></span></a>`}
+      <a href="publier.html" class="btn btn-publish">${ICON.plus}<span class="txt-long" data-i18n="nav.publish"></span></a>
       <div class="lang-switch">
         <button class="lang-btn" id="langBtn">${ICON.globe} ${LANG.toUpperCase()}</button>
         <div class="lang-menu" id="langMenu">
@@ -98,7 +97,8 @@ function renderHeader(){
           <button data-lang="en" class="${LANG==='en'?'on':''}">English</button>
         </div>
       </div>
-      <a href="publier.html" class="btn btn-publish">${ICON.plus}<span class="txt-long" data-i18n="nav.publish"></span></a>
+      ${u ? `<a class="user-link" href="connexion.html">${ICON.user}<span class="txt">${u.name.split(' ')[0]}</span></a>`
+          : `<a class="user-link" href="connexion.html">${ICON.user}<span class="txt" data-i18n="nav.login"></span></a>`}
       <button class="hs-mobile" id="hsMobile" aria-label="${t('f.search')}">${ICON.search}</button>
       <button class="burger" id="burger" aria-label="Menu">${ICON.menu}</button>
     </div>
