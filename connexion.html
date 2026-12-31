@@ -5,6 +5,7 @@
 <title>Connexion — Darek</title>
 <link rel="stylesheet" href="css/style.css?v=26">
 <link rel="stylesheet" href="css/v2.css?v=27">
+<style>.auth-account{grid-template-columns:1fr}.auth-account .auth-side{display:none}.auth-account .auth-form{align-items:flex-start}.auth-account .auth-card{width:min(1200px,100%)}</style>
 </head>
 <body class="dk-page">
 <div id="site-header"></div>
@@ -17,7 +18,7 @@
 </div>
 
 <script src="js/data.js?v=25"></script>
-<script src="js/i18n.js?v=25"></script>
+<script src="js/i18n.js?v=30"></script>
 <script src="js/layout.js?v=25"></script>
 <script>
 document.addEventListener('darek:ready', ()=>{
@@ -26,13 +27,18 @@ document.addEventListener('darek:ready', ()=>{
   function render(){
     const u = currentUser();
     if(u){
-      const mine = store.get('darek_listings', []), favs = store.get('darek_favs', []);
-      card.innerHTML = `<h2 style="color:var(--navy)">${t('misc.welcome')}, ${u.name}</h2>
-        <p style="color:var(--muted);margin:6px 0 20px">${u.email}</p>
-        <div class="panel"><b>${t('nav.publish')}</b> : ${mine.length} · ♥ ${favs.length}</div>
-        <a href="publier.html" class="btn btn-primary btn-block" style="margin-bottom:10px">${t('nav.publish')}</a>
-        <button class="btn btn-ghost btn-block" id="logout">${t('nav.logout')}</button>`;
-      document.getElementById('logout').onclick = ()=>{ store.set('darek_user', null); location.reload(); };
+      const mine = LISTINGS.filter(l=>l.owner && l.owner.email===u.email);
+      const favIds = store.get('darek_favs', []), favs = LISTINGS.filter(l=>favIds.includes(l.id));
+      document.querySelector('.auth-wrap').classList.add('auth-account');
+      card.innerHTML = `<h2 style="color:var(--navy);font-size:32px;font-weight:800">${t('misc.welcome')}, ${u.name}</h2>
+        <p style="color:var(--muted);margin:6px 0 24px">${u.email}${u.phone?' · '+u.phone:''}</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px"><a href="publier.html" class="btn btn-primary">${t('nav.publish')}</a>
+        <button class="btn btn-ghost" id="logout">${t('nav.logout')}</button></div>
+        <h3 style="font-size:22px;font-weight:800;margin-bottom:14px">${t('acc.mine')} (${mine.length})</h3>
+        ${mine.length?`<div class="grid-listings">${mine.map(cardHTML).join('')}</div>`:`<p class="empty">${t('acc.none')}</p>`}
+        <h3 style="font-size:22px;font-weight:800;margin:36px 0 14px">${t('acc.favs')} (${favs.length})</h3>
+        ${favs.length?`<div class="grid-listings">${favs.map(cardHTML).join('')}</div>`:`<p class="empty">${t('acc.nofav')}</p>`}`;
+      document.getElementById('logout').onclick = ()=>{ store.set('darek_user', null); location.href='index.html'; };
       return;
     }
     card.innerHTML = `
@@ -52,7 +58,7 @@ document.addEventListener('darek:ready', ()=>{
       e.preventDefault(); const f = new FormData(e.target);
       const email = f.get('email');
       store.set('darek_user', {name:f.get('name')||email.split('@')[0], email, phone:f.get('phone')||''});
-      location.href = 'index.html';
+      location.href = qs('next') || 'index.html';
     };
   }
   render();

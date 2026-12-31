@@ -41,9 +41,39 @@ function stateToQuery(s){
 const norm = x => (x||'').toString().normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
 function triOK(want, has){ return !want || (want==='1' ? !!has : !has); }
 
+/* ---------- Recherche globale tolérante ----------
+   - les mots de mode (vente, louer, coloc, vacances…) servent de filtre de mode, même mal écrits ;
+   - les autres mots tolèrent une faute de frappe (ex. « ventre » → vente, « apartement » → appartement). */
+const MODE_WORDS = {
+  vente:['vente','vendre','achat','acheter','achete','بيع','buy','sale'],
+  location:['location','louer','loyer','locat','كراء','rent'],
+  colocation:['colocation','coloc','colocataire','partage','flatshare'],
+  vacances:['vacances','vacance','ete','plage','sejour','عطل','holiday']
+};
+function editDistance(a, b){
+  if(Math.abs(a.length-b.length) > 2) return 9;
+  const d = Array.from({length:a.length+1}, (_,i)=>[i]);
+  for(let j=1;j<=b.length;j++) d[0][j]=j;
+  for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++)
+    d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return d[a.length][b.length];
+}
+const closeEnough = (w, word) => w===word || (w.length>=4 && editDistance(w, word) <= (w.length>=7 ? 2 : 1));
+// renvoie le mode trouvé dans la recherche et les mots restants
+function parseQuery(query){
+  let mode = '';
+  const words = norm(query).split(/\s+/).filter(Boolean).filter(w=>{
+    for(const m in MODE_WORDS){ if(MODE_WORDS[m].some(k=>closeEnough(w, norm(k)))){ mode = mode || m; return false; } }
+    return true;
+  });
+  return {mode, words};
+}
 function matchQuery(l, query){
   const hay = norm([l.title,l.type,tv(l.type),l.city,l.district,l.description,t('mode.'+l.mode),l.mode,l.rooms?('f'+l.rooms):''].join(' '));
-  return norm(query).split(/\s+/).filter(Boolean).every(w=>hay.includes(w));
+  const tokens = hay.split(/[^a-z0-9\u0600-\u06ff]+/).filter(Boolean);
+  const {mode, words} = parseQuery(query);
+  if(mode && l.mode!==mode) return false;
+  return words.every(w=> hay.includes(w) || tokens.some(tok=>closeEnough(w, tok)));
 }
 // location : deux tranches de durée, avec les anciennes valeurs regroupées
 const durLoc = d => d==='Autre' ? 'Autre' : (d==='1 an et plus' || d==='Plus de 12 mois') ? 'Plus de 12 mois' : '1 à 12 mois';
