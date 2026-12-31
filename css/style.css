@@ -485,3 +485,14 @@ html[dir="rtl"] .hero-slides::after{background:linear-gradient(270deg,rgba(18,38
 .hs-go{width:56px}
 @media (max-width:1280px){ .hsearch{max-width:560px} }
 @media (max-width:1100px) and (min-width:821px){ .hsearch{min-width:240px} }
+
+/* ---------- Suggestions de la barre de recherche du header ---------- */
+.hsearch{position:relative;overflow:visible}
+.hsearch input{border-radius:12px 0 0 12px}
+.hs-go{border-radius:0 11px 11px 0}
+.hs-suggest{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:70;list-style:none;margin:0;padding:6px 0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(18,38,63,.14);display:none;max-height:340px;overflow:auto}
+.hs-suggest.open{display:block}
+.hs-suggest li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;font-size:15px;cursor:pointer;color:var(--ink)}
+.hs-suggest li b{color:var(--accent);font-weight:700}
+.hs-suggest li small{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.hs-suggest li:hover,.hs-suggest li.active{background:var(--sand)}

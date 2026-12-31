@@ -86,9 +86,9 @@ function renderHeader(){
     <form class="hsearch" id="hsearch" action="annonces.html" role="search">
       <input id="hsInput" name="q" type="search" autocomplete="off" placeholder="${t('hs.ph')}" aria-label="${t('f.search')}">
       <button class="hs-go" aria-label="${t('f.search')}">${ICON.search}</button>
+      <ul class="hs-suggest" id="hsSuggest" role="listbox"></ul>
     </form>
     <div class="header-actions">
-      <a href="publier.html" class="btn btn-publish">${ICON.plus}<span class="txt-long" data-i18n="nav.publish"></span></a>
       <div class="lang-switch">
         <button class="lang-btn" id="langBtn">${ICON.globe} ${LANG.toUpperCase()}</button>
         <div class="lang-menu" id="langMenu">
@@ -97,6 +97,7 @@ function renderHeader(){
           <button data-lang="en" class="${LANG==='en'?'on':''}">English</button>
         </div>
       </div>
+      <a href="publier.html" class="btn btn-publish">${ICON.plus}<span class="txt-long" data-i18n="nav.publish"></span></a>
       ${u ? `<a class="user-link" href="connexion.html">${ICON.user}<span class="txt">${u.name.split(' ')[0]}</span></a>`
           : `<a class="user-link" href="connexion.html">${ICON.user}<span class="txt" data-i18n="nav.login"></span></a>`}
       <button class="hs-mobile" id="hsMobile" aria-label="${t('f.search')}">${ICON.search}</button>
@@ -112,10 +113,58 @@ function renderHeader(){
 
 /* ---------- Barre de recherche globale du header ---------- */
 function initHeaderSearch(){
-  const form = document.getElementById('hsearch'), input = document.getElementById('hsInput');
+  const form = document.getElementById('hsearch'), input = document.getElementById('hsInput'), list = document.getElementById('hsSuggest');
   input.value = new URLSearchParams(location.search).get('q') || '';
   form.addEventListener('submit', e=>{ if(!input.value.trim()){ e.preventDefault(); input.focus(); } });
   document.getElementById('hsMobile').onclick = e=>{ e.stopPropagation(); form.classList.toggle('mobile-show'); input.focus(); };
+
+  /* ---------- Suggestions pendant la frappe ----------
+     « ve » → Vente, « vi » → Villa, « or » → Oran… Le dernier mot tapé est complété. */
+  const n = x => (x||'').toString().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const modes = ['vente','location','colocation','vacances'];
+  const types = typeof TYPES!=='undefined' ? [...new Set(Object.values(TYPES).flat())].filter(v=>v!=='Autre') : [];
+  const places = (typeof WILAYAS!=='undefined' ? WILAYAS : []).concat(typeof COMMUNES!=='undefined' ? COMMUNES : []);
+  const pool = [
+    ...modes.map(m=>({label:t('mode.'+m), kind:t('hs.kMode'), mode:m})),
+    ...types.map(v=>({label:tv(v), kind:t('hs.kType')})),
+    ...places.map(p=>({label:p, kind:(typeof WILAYAS!=='undefined' && WILAYAS.includes(p)) ? t('hs.kWilaya') : t('hs.kCommune')}))
+  ];
+  let items = [], sel = -1;
+  const close = ()=>{ list.classList.remove('open'); sel = -1; };
+  const draw = ()=>{
+    const words = input.value.split(/\s+/), last = n(words[words.length-1]);
+    if(last.length < 2){ close(); return; }
+    const starts = pool.filter(o=>n(o.label).startsWith(last));
+    const inside = pool.filter(o=>!n(o.label).startsWith(last) && n(o.label).includes(last));
+    items = starts.concat(inside).slice(0,8);
+    if(!items.length){ close(); return; }
+    sel = -1;
+    list.innerHTML = items.map((o,i)=>{
+      const k = n(o.label).indexOf(last), lab = o.label;
+      const html = k<0 ? lab : lab.slice(0,k) + '<b>' + lab.slice(k,k+last.length) + '</b>' + lab.slice(k+last.length);
+      return `<li role="option" data-i="${i}"><span>${html}</span><small>${o.kind}</small></li>`;
+    }).join('');
+    list.classList.add('open');
+  };
+  const choose = i=>{
+    const o = items[i]; if(!o) return;
+    const words = input.value.trim().split(/\s+/); words.pop();
+    // un type d'annonce seul ouvre directement la liste filtrée (ex. Vente)
+    if(o.mode && !words.length){ location.href = 'annonces.html?mode=' + o.mode; return; }
+    words.push(o.label); input.value = words.join(' ');
+    close(); form.requestSubmit ? form.requestSubmit() : form.submit();
+  };
+  input.addEventListener('input', draw);
+  input.addEventListener('focus', draw);
+  input.addEventListener('keydown', e=>{
+    if(!list.classList.contains('open')) return;
+    if(e.key==='ArrowDown' || e.key==='ArrowUp'){ e.preventDefault(); sel = (sel + (e.key==='ArrowDown'?1:-1) + items.length) % items.length;
+      list.querySelectorAll('li').forEach((li,k)=>li.classList.toggle('active', k===sel)); }
+    else if(e.key==='Enter' && sel>=0){ e.preventDefault(); choose(sel); }
+    else if(e.key==='Escape'){ close(); }
+  });
+  list.addEventListener('mousedown', e=>{ const li = e.target.closest('li[data-i]'); if(li){ e.preventDefault(); choose(+li.dataset.i); } });
+  document.addEventListener('click', e=>{ if(!form.contains(e.target)) close(); });
 }
 
 function renderFooter(){
