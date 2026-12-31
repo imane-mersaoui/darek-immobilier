@@ -5,9 +5,9 @@
    Tout est limité à <body class="dk-page"> : index-v2.html n'est pas touché.
    ===================================================================== */
 .dk-page{
-  --dk-navy:#12263F; --dk-ink:#0D1C2F; --dk-orange:#0B5A43; --dk-orange-vif:#0F6B4F;
+  --dk-navy:#12263F; --dk-ink:#0D1C2F; --dk-orange:#CF4520; --dk-orange-vif:#E4572E;
   --dk-cream:#F6F3EE; --dk-sand:#E9E3D8; --dk-line:#DDD6CA; --dk-muted:#55606E;
-  --navy:var(--dk-navy); --accent:var(--dk-orange); --accent-d:#08422F; --sand:var(--dk-cream); --line:var(--dk-line); --muted:var(--dk-muted);
+  --navy:var(--dk-navy); --accent:var(--dk-orange); --accent-d:#B53A18; --sand:var(--dk-cream); --line:var(--dk-line); --muted:var(--dk-muted);
   background:var(--dk-cream); color:var(--dk-navy);
 }
 .dk-page :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid var(--dk-orange-vif);outline-offset:3px}
@@ -17,7 +17,7 @@
 .dk-page .btn{border-radius:14px;min-height:52px;padding:0 26px;font-weight:700;font-size:16px}
 .dk-page .btn-lg{min-height:60px;padding:0 32px;font-size:17px;border-radius:16px}
 .dk-page .btn-primary{background:var(--dk-orange);box-shadow:none}
-.dk-page .btn-primary:hover{background:#08422F}
+.dk-page .btn-primary:hover{background:#B53A18}
 .dk-page .btn-navy{background:var(--dk-navy)}
 .dk-page .btn-ghost{border:1.5px solid var(--dk-navy);color:var(--dk-navy);background:transparent}
 .dk-page .btn-ghost:hover{background:var(--dk-navy);color:#fff}
@@ -113,7 +113,7 @@
 .dk-page .wpane>p.sub{font-size:17px}
 .dk-page .choice{border:2px solid var(--dk-line);border-radius:20px;padding:26px 16px}
 .dk-page .choice b{font-size:18px;font-weight:800}
-.dk-page .choice.on{border-color:var(--dk-orange);background:#E5F1EB}
+.dk-page .choice.on{border-color:var(--dk-orange);background:#FDF1EC}
 .dk-page .dropzone{border-radius:20px;border-color:var(--dk-line);background:var(--dk-cream)}
 .dk-page .thumbs div{border-radius:14px}
 .dk-page .pick-map{border-radius:16px;border:0}

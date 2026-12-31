@@ -5,13 +5,13 @@
 <title>Darek — Immobilier de particulier à particulier</title>
 <meta name="description" content="Vente, location, colocation et vacances entre particuliers en Algérie. Sans agence, sans commission.">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="css/style.css?v=22">
+<link rel="stylesheet" href="css/style.css?v=24">
 <style>
 /* Darek, page d'accueil.
    Toutes les classes commencent par "dk-" : rien ici ne touche style.css. */
 
 .dk-home{
-  --dk-navy:#12263F; --dk-ink:#0D1C2F; --dk-orange:#0B5A43; --dk-orange-vif:#0F6B4F;
+  --dk-navy:#12263F; --dk-ink:#0D1C2F; --dk-orange:#CF4520; --dk-orange-vif:#E4572E;
   --dk-cream:#F6F3EE; --dk-line:#DDD6CA; --dk-muted:#55606E;
   color:var(--dk-navy); background:var(--dk-cream);
 }
@@ -38,8 +38,8 @@
 /* Le mot visible fixe la largeur, la vraie liste <select> est posée dessus, invisible :
    le texte n'est donc jamais coupé. */
 .dk-word{position:relative;display:inline-block;padding-inline:2px;border-bottom:4px solid var(--dk-orange-vif);cursor:pointer}
-.dk-word::after{content:"";display:inline-block;width:.24em;height:.24em;margin-inline:.28em .12em;border:solid #8FD3B4;border-width:0 .075em .075em 0;transform:translateY(-.24em) rotate(45deg)}
-.dk-word:hover{color:#CDEFDD}
+.dk-word::after{content:"";display:inline-block;width:.24em;height:.24em;margin-inline:.28em .12em;border:solid #FF8A66;border-width:0 .075em .075em 0;transform:translateY(-.24em) rotate(45deg)}
+.dk-word:hover{color:#FFD9CC}
 .dk-word:focus-within{outline:3px solid #fff;outline-offset:4px;border-radius:6px}
 .dk-word select{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;font-size:17px;letter-spacing:0}
 .dk-word option{color:var(--dk-navy);background:#fff}
@@ -66,11 +66,11 @@
 .dk-type{width:230px;height:56px;padding:0 18px;border:2px solid #fff;border-radius:16px;background:rgba(13,28,47,.6);color:#fff;font-family:inherit;font-size:17px;font-weight:600}
 .dk-type::placeholder{color:#D5DDE7;opacity:1}
 .dk-link{min-height:44px;padding:0;border:0;background:none;color:#fff;font-family:inherit;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
-.dk-link:hover{color:#CDEFDD}
+.dk-link:hover{color:#FFD9CC}
 #dialAll{display:inline-block}
 #dialAll::first-letter,.dk-plate span::first-letter{text-transform:uppercase}
 .dk-go{height:60px;padding:0 30px;border:0;border-radius:16px;background:#fff;color:var(--dk-navy);font-family:inherit;font-size:18px;font-weight:800;white-space:nowrap;cursor:pointer}
-.dk-go:hover{background:#DDF1E7}
+.dk-go:hover{background:#FFE4DA}
 .dk-msg{margin:10px 0 0;font-size:16px;font-weight:600}
 .dk-msg:empty{display:none}
 
@@ -130,7 +130,7 @@
 .dk-cta h2{margin:0;max-width:660px;color:#fff;font-size:44px;line-height:1.1;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
 .dk-cta p{margin:16px 0 0;max-width:660px;color:#F1F4F8;font-size:18px;font-weight:500}
 .dk-cta a{min-height:64px;padding:0 32px;border-radius:16px;background:var(--dk-orange);color:#fff;font-size:18px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center}
-.dk-cta a:hover{background:#08422F}
+.dk-cta a:hover{background:#B53A18}
 
 /* ---------- Arabe : pas d'interlettrage négatif, il casse les ligatures ---------- */
 [dir=rtl] .dk-home *{letter-spacing:0}
@@ -183,7 +183,7 @@
 .dk-phrase{font-size:46px;line-height:1.32;letter-spacing:-.015em;font-weight:800;max-width:980px;
   text-shadow:0 1px 2px rgba(0,0,0,.55),0 3px 10px rgba(0,0,0,.4),0 8px 34px rgba(0,0,0,.35)}
 .dk-word{border-bottom-width:3px}
-.dk-word::after{border-color:#8FD3B4}
+.dk-word::after{border-color:#FF8A66}
 .dk-link{text-shadow:0 1px 2px rgba(0,0,0,.6),0 2px 12px rgba(0,0,0,.4)}
 @media(max-height:820px){.dk-phrase{font-size:40px}}
 @media(max-width:820px){.dk-phrase{font-size:32px;line-height:1.4}.dk-search h1{font-size:18px}
@@ -196,6 +196,22 @@
   [dir=rtl] .dk-shade{background:linear-gradient(270deg,rgba(10,22,38,.82) 0%,rgba(10,22,38,.66) 38%,rgba(10,22,38,.25) 66%,rgba(10,22,38,0) 85%)}
 }
 @media(min-width:821px){.dk-phrase{max-width:820px}}
+
+/* ---------- Ancienne barre de recherche dans la 1re section ---------- */
+.dk-hero .dk-search{display:none}
+.dk-oldsearch{position:relative;z-index:3;padding:0 0 56px}
+.dk-oldsearch h1{margin:0 0 18px;color:#fff;font-size:clamp(26px,3vw,40px);line-height:1.15;font-weight:800;letter-spacing:-.02em;max-width:760px;
+  text-shadow:0 1px 2px rgba(0,0,0,.55),0 3px 18px rgba(0,0,0,.4)}
+.dk-oldsearch .search-box{max-width:none;color:var(--ink);border-radius:20px}
+.dk-oldsearch .search-tab{text-transform:none;letter-spacing:0;font-size:16px}
+.dk-oldsearch .sfield label,.dk-oldsearch .sfield .lbl,.dk-oldsearch .mf label.t{text-transform:none;letter-spacing:0;font-size:13px;color:var(--dk-muted)}
+.dk-oldsearch .btn-search,.dk-oldsearch .btn-more{border-radius:14px}
+[dir=rtl] .dk-oldsearch h1{letter-spacing:0}
+@media(max-width:820px){.dk-oldsearch{padding-bottom:28px}}
+/* les menus de la barre (pièces, prix) peuvent dépasser sous la photo */
+.dk-hero{overflow:visible}
+.dk-slides{overflow:hidden}
+.dk-oldsearch .popover{z-index:40}
 </style>
 </head>
 <body>
@@ -237,6 +253,14 @@
       <p class="dk-msg" id="dialMsg" role="status"></p>
     </div>
   </form>
+
+  <!-- Barre de recherche à onglets (Vente / Location / Colocation / Vacances) -->
+  <div class="dk-oldsearch">
+    <div class="dk-wrap">
+      <h1 data-i18n="hero.title"></h1>
+      <div id="heroSearch"></div>
+    </div>
+  </div>
 </section>
 
 <div class="dk-wrap">
@@ -303,11 +327,11 @@
 <div id="site-footer"></div>
 
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="js/data.js?v=22"></script>
-<script src="js/i18n.js?v=22"></script>
-<script src="js/layout.js?v=22"></script>
-<script src="js/search.js?v=22"></script>
-<script src="js/map.js?v=22"></script>
+<script src="js/data.js?v=24"></script>
+<script src="js/i18n.js?v=24"></script>
+<script src="js/layout.js?v=24"></script>
+<script src="js/search.js?v=24"></script>
+<script src="js/map.js?v=24"></script>
 <script>
 document.addEventListener('darek:ready', ()=>{
   const $ = id => document.getElementById(id);
@@ -430,6 +454,8 @@ document.addEventListener('darek:ready', ()=>{
   });
   $('phLocSel').addEventListener('change', e=>{ clearTyped(); go(Math.max(0, DIAL.findIndex(w=>w.value===e.target.value))); });
   go(0);
+
+  SearchBox(document.getElementById('heroSearch'), {state:{...stateFromURL(), mode:'vente'}});
 
   /* ---------- Chiffres, catégories, dernières annonces ---------- */
   $('statCount').textContent = fmtNum(12480 + LISTINGS.length);
